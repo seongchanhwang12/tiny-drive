@@ -42,7 +42,7 @@ class ItemControllerTest {
 
     final PresignedUpload upload =
         new PresignedUpload(
-            URI.create("http://localhost:8080/upload"),
+            URI.create("http://localhost:8080/upload").toURL(),
             Map.of("Content-Type", "text/plain"),
             Instant.parse("2026-11-24T00:00:00Z"));
 
@@ -59,10 +59,7 @@ class ItemControllerTest {
   }
 
   /**
-   * 검증 값
-   * - mimeType이 null 또는 ""인 경우
-   * - fileSize가 음수인 경우
-   * - fileName이 null 또는 ""인 경우
+   * 검증 값 - mimeType이 null 또는 ""인 경우 - fileSize가 음수인 경우 - fileName이 null 또는 ""인 경우
    *
    * @param body
    * @throws Exception
