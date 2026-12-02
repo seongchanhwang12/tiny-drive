@@ -9,15 +9,12 @@ import static org.mockito.Mockito.never;
 
 import dev.chan.drive.app.drive.Drive;
 import dev.chan.drive.app.drive.DriveType;
-import dev.chan.drive.app.item.DriveItem;
-import dev.chan.drive.app.item.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
 import dev.chan.drive.app.drive.DriveRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -44,9 +41,7 @@ class RegisterUserUseCaseTest {
 
   @Mock PasswordPolicy passwordPolicy;
 
-  @Mock ItemRepository itemRepository;
-
-  @DisplayName("전달받은 값이 유효하면 회원가입에 성공하고 개인문서함을 생성하고, 루트 폴더가 생성된다")
+  @DisplayName("전달받은 값이 유효하면 회원가입에 성공하고 개인문서함 생성 요청을 수행한다")
   @Test
   void register_user_success() {
     // given
@@ -55,9 +50,7 @@ class RegisterUserUseCaseTest {
     given(passwordEncoder.encode(any())).willReturn(ENCODED_PASSWORD);
     given(userRepository.existsByEmail(input.email())).willReturn(false);
     given(userRepository.save(any(User.class))).willReturn(savedUser());
-
-    Drive personal = savedPersonalDrive();
-    given(driveRepository.save(any(Drive.class))).willReturn(personal);
+    given(driveRepository.save(any(Drive.class))).willReturn(savedPersonalDrive());
 
     // when
     RegisterUserUseCase.Output output = registerUserUseCase.execute(input);
@@ -72,13 +65,6 @@ class RegisterUserUseCaseTest {
     then(passwordEncoder).should().encode(VALID_PASSWORD);
     then(userRepository).should().save(any(User.class));
     then(driveRepository).should().save(any(Drive.class));
-
-    ArgumentCaptor<DriveItem> itemCaptor = ArgumentCaptor.forClass(DriveItem.class);
-
-    then(itemRepository).should().save(itemCaptor.capture());
-    DriveItem item = itemCaptor.getValue();
-    assertThat(item.getDriveId()).isEqualTo(DRIVE_ID);
-    assertThat(item.getOwnerId()).isEqualTo(USER_ID);
   }
 
   @DisplayName("이미 존재하는 이메일이면 회원가입에 실패하고 개인문서함을 생성하지 않는다")

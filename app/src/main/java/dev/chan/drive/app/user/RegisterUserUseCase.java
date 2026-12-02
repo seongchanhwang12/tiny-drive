@@ -1,8 +1,6 @@
 package dev.chan.drive.app.user;
 
 import dev.chan.drive.app.drive.Drive;
-import dev.chan.drive.app.item.DriveItem;
-import dev.chan.drive.app.item.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
 import dev.chan.drive.app.drive.DriveRepository;
@@ -23,7 +21,6 @@ public class RegisterUserUseCase {
   private final DriveRepository driveRepository;
   private final PasswordEncoder passwordEncoder;
   private final PasswordPolicy passwordPolicy;
-  private final ItemRepository itemRepository;
 
   public record Input(
       @NotBlank(message = "Email is required") @Email(message = "Invalid email format")
@@ -55,7 +52,6 @@ public class RegisterUserUseCase {
 
     final Drive personal = Drive.personal(savedUser.getId());
     final Drive savedDrive = driveRepository.save(personal);
-    itemRepository.save(DriveItem.createRoot(savedDrive.getId(), savedUser.getId()));
 
     log.info(
         "User signup completed. userId={} driveId={} email={}",
