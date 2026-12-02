@@ -3,7 +3,6 @@ package dev.chan.drive.app.item;
 import static dev.chan.drive.app.item.CreateItemService.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.AdditionalAnswers.returnsFirstArg;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
@@ -14,7 +13,7 @@ import dev.chan.drive.app.storage.StoragePort;
 import dev.chan.drive.app.storage.UploadProperties;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
-import java.util.Set;
+import java.net.MalformedURLException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
@@ -60,7 +59,7 @@ class CreateItemServiceTest {
   }
 
   @Test
-  void 유효한_파일_정보가_주어지면_항목을_저장하고_업로드_URL을_반환한다() {
+  void 유효한_파일_정보가_주어지면_항목을_저장하고_업로드_URL을_반환한다() throws MalformedURLException {
     // Given
     final DriveItem parent = DriveItemFixture.folderWithId(PARENT_ID, 0L, USER_ID);
     final Input input = new Input(PARENT_ID, FILE_NAME, MIME_TYPE, FILE_SIZE);

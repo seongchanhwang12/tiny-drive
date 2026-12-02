@@ -26,6 +26,10 @@ storage:
   upload:
     max-file-size: 100MB
     single-put-threshold: 100MB
+  aws:
+    region: ${AWS_REGION:ap-northeast-2}
+    bucket: ${S3_BUCKET:tiny-drive-uploads-dev-abc123}
+    presigned-url-ttl: ${S3_PRESIGNED_URL_TTL:10m}
 
 ---
 spring:

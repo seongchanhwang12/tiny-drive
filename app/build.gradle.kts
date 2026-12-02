@@ -39,6 +39,8 @@ dependencies {
     annotationProcessor("jakarta.persistence:jakarta.persistence-api")
     annotationProcessor("jakarta.annotation:jakarta.annotation-api")
 
+    implementation(platform("software.amazon.awssdk:bom:2.59.5"))
+    implementation("software.amazon.awssdk:s3")
 
 }
 
