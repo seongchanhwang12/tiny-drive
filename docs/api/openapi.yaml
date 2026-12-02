@@ -36,12 +36,9 @@ paths:
         같은 이메일로 다시 요청하면 `409 DUPLICATE_EMAIL`이 반환됩니다.
 
         ```bash
-        curl --request POST 'http://localhost:8080/api/v1/users' \
-          --header 'Content-Type: application/json' \
-          --data-raw '{
-            "email": "new-user-001@drive.com",
-            "pw": "Password123!"
-          }'
+        curl -i -X POST http://localhost:8080/api/v1/users \
+          -H 'Content-Type: application/json' \
+          -d '{"email":"test@example.com","pw":"Test1234!!"}'
         ```
       operationId: join
       security: [ ]
@@ -56,19 +53,19 @@ paths:
                 summary: 회원가입 성공 요청
                 description: 실행 전에 사용된 적 없는 이메일로 변경하면 201 응답을 확인할 수 있습니다.
                 value:
-                  email: new-user-001@drive.com
-                  pw: Password123!
+                  email: test@example.com
+                  pw: Test1234!!
               duplicateEmail:
                 summary: 회원가입 실패 요청 - 중복 이메일
                 description: 성공 요청을 한 번 실행한 뒤 같은 이메일로 다시 실행하면 409 응답을 확인할 수 있습니다.
                 value:
-                  email: new-user-001@drive.com
-                  pw: Password123!
+                  email: test@example.com
+                  pw: Test1234!!
               validationFailure:
                 summary: 회원가입 실패 요청 - 잘못된 이메일
                 value:
                   email: invalid-email
-                  pw: Password123!
+                  pw: Test1234!!
       responses:
         '201':
           description: 회원가입 성공
@@ -82,7 +79,7 @@ paths:
                   value:
                     driveId: 1
                     userId: 1
-                    email: new-user-001@drive.com
+                    email: test@example.com
         '400':
           description: 회원가입 실패
           content:
@@ -127,12 +124,9 @@ paths:
         이메일과 비밀번호로 로그인하고 access token을 발급받습니다.
 
         ```bash
-        curl --request POST 'http://localhost:8080/api/v1/auth/login' \
-          --header 'Content-Type: application/json' \
-          --data-raw '{
-            "email": "new-user-001@drive.com",
-            "pw": "Password123!"
-          }'
+        TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/login \
+          -H 'Content-Type: application/json' \
+          -d '{"email":"test@example.com","pw":"Test1234!!"}' | jq -r '.value')
         ```
       operationId: login
       security: [ ]
@@ -147,13 +141,13 @@ paths:
                 summary: 로그인 성공 요청
                 description: 먼저 동일한 이메일/비밀번호로 회원가입을 완료한 뒤 실행합니다.
                 value:
-                  email: new-user-001@drive.com
-                  pw: Password123!
+                  email: test@example.com
+                  pw: Test1234!!
               failure:
                 summary: 로그인 실패 요청 - 잘못된 인증 정보
                 value:
-                  email: new-user-001@drive.com
-                  pw: WrongPassword123!
+                  email: test@example.com
+                  pw: WrongPass1234!!
       responses:
         '200':
           description: 로그인 성공
@@ -186,21 +180,50 @@ paths:
     post:
       tags:
         - Items
-      summary: 폴더 생성
-      operationId: createFolder
+      summary: 파일 메타데이터 생성 및 업로드 URL 발급
+      description: |
+        인증된 사용자의 부모 항목 아래 파일 메타데이터를 생성하고 업로드 URL을 발급합니다.
+        `parentId`에는 실제 부모 폴더 또는 루트 항목 ID를 입력해야 합니다.
+
+        ```bash
+        curl -i -X POST http://localhost:8080/api/v1/items \
+          -H "Authorization: Bearer $TOKEN" \
+          -H 'Content-Type: application/json' \
+          -d '{"parentId":1,"mimeType":"text/plain","fileName":"test.txt","fileSize":1024}'
+        ```
+      operationId: createItem
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateFolderRequest'
+              $ref: '#/components/schemas/CreateItemRequest'
+            examples:
+              textFile:
+                value:
+                  parentId: 1
+                  mimeType: text/plain
+                  fileName: test.txt
+                  fileSize: 1024
       responses:
-        '201':
-          description: 폴더 생성 성공
+        '200':
+          description: 파일 메타데이터 생성 및 업로드 URL 발급 성공
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GetItemResponse'
+                $ref: '#/components/schemas/CreateItemResponse'
+              examples:
+                success:
+                  summary: 업로드 URL 발급 성공 응답
+                  value:
+                    itemId: 2
+                    upload:
+                      url: https://storage.example.com/uploads/2?signature=...
+                      requiredHeaders:
+                        Content-Type: text/plain
+                      expiresAt: '2026-12-03T12:30:00Z'
         '400':
           $ref: '#/components/responses/BadRequest'
 
@@ -378,25 +401,77 @@ paths:
 
 components:
   schemas:
+    CreateItemRequest:
+      type: object
+      required:
+        - mimeType
+        - fileName
+        - fileSize
+      properties:
+        parentId:
+          type: integer
+          format: int64
+          nullable: true
+          example: 1
+        mimeType:
+          type: string
+          example: text/plain
+        fileName:
+          type: string
+          example: test.txt
+        fileSize:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1024
+
+    CreateItemResponse:
+      type: object
+      required:
+        - itemId
+        - upload
+      properties:
+        itemId:
+          type: integer
+          format: int64
+          example: 2
+        upload:
+          type: object
+          required:
+            - url
+            - requiredHeaders
+            - expiresAt
+          properties:
+            url:
+              type: string
+              format: uri
+            requiredHeaders:
+              type: object
+              additionalProperties:
+                type: string
+            expiresAt:
+              type: string
+              format: date-time
+
     CreateUserRequest:
       type: object
       required:
         - email
         - pw
       example:
-        email: new-user-001@drive.com
-        pw: Password123!
+        email: test@example.com
+        pw: Test1234!!
       properties:
         email:
           type: string
           format: email
-          example: new-user-001@drive.com
+          example: test@example.com
         pw:
           type: string
           format: password
           minLength: 10
           description: 최소 10자, 대문자와 특수문자를 포함해야 합니다.
-          example: Password123!
+          example: Test1234!!
 
     UserResponse:
       type: object
@@ -432,7 +507,7 @@ components:
           type: string
           format: password
           minLength: 1
-          example: Password123!
+          example: Test1234!!
 
     LoginResponse:
       type: object
