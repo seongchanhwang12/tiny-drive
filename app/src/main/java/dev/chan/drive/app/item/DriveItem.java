@@ -37,6 +37,7 @@ public class DriveItem extends BaseEntity {
   private long size;
   private long ownerId;
   private String fileKey;
+  private String checksum;
 
   @Builder
   private DriveItem(
