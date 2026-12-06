@@ -63,11 +63,11 @@ class CreateItemServiceTest {
     // Given
     final DriveItem parent = DriveItemFixture.folderWithId(PARENT_ID, 0L, USER_ID);
     final Input input = new Input(PARENT_ID, FILE_NAME, MIME_TYPE, FILE_SIZE);
-    final DriveItem file = DriveItemFixture.file(PARENT_ID, FILE_NAME, USER_ID);
     final PresignedUpload upload = PresignUploadFixture.putUrl();
 
     given(parentFolderResolver.resolve(PARENT_ID, USER_ID)).willReturn(parent);
-    given(itemRepository.save(any(DriveItem.class))).willReturn(file);
+    given(itemRepository.save(any(DriveItem.class)))
+        .willAnswer(invocation -> invocation.getArgument(0));
     given(storagePort.createPutUrl(anyString(), eq(MIME_TYPE))).willReturn(upload);
 
     // When
@@ -88,6 +88,8 @@ class CreateItemServiceTest {
             DriveItem::getSize)
         .containsExactly(MIME_TYPE, PARENT_ID, USER_ID, ItemName.of(FILE_NAME), FILE_SIZE);
 
+    assertThat(savedItem.getValue().getFileKey()).isNotBlank();
+    assertThat(storageKey.getValue()).isEqualTo(savedItem.getValue().getFileKey());
     assertThat(output.upload()).isEqualTo(upload);
   }
 

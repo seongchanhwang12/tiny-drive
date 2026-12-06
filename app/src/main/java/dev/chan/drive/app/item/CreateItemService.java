@@ -7,7 +7,6 @@ import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
 import jakarta.transaction.Transactional;
 import java.util.Set;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -45,8 +44,7 @@ public class CreateItemService {
       return new Output(saved, null);
     }
 
-    final String fileKey = UUID.randomUUID().toString();
-    final PresignedUpload sign = storagePort.createPutUrl(fileKey, saved.getMimeType());
+    final PresignedUpload sign = storagePort.createPutUrl(saved.getFileKey(), saved.getMimeType());
 
     return new Output(saved, sign);
   }

@@ -51,6 +51,20 @@ class DriveItemTest {
 
     // Then
     assertThat(newItem.isFolder()).isTrue();
+    assertThat(newItem.getFileKey()).isNull();
+  }
+
+  @Test
+  void 파일_생성시_fileKey를_생성한다() {
+    // Given
+    DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
+
+    // When
+    DriveItem newItem =
+        DriveItem.createUnder(parent, FILE_NAME, FILE_MIME_TYPE, FILE_SIZE, OWNER_ID);
+
+    // Then
+    assertThat(newItem.getFileKey()).isNotBlank();
   }
 
   @Test
