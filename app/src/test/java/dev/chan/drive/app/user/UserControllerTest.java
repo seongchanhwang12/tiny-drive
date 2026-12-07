@@ -55,10 +55,10 @@ class UserControllerTest {
   @Test
   void 유효한_가입_요청이_주어지면_회원과_문서함_정보를_응답한다() throws Exception {
     // Given
-    RegisterUserUseCase.Input request =
+    final RegisterUserUseCase.Input request =
         new RegisterUserUseCase.Input("test@example.com", "Password123!");
 
-    RegisterUserUseCase.Output response =
+    final RegisterUserUseCase.Output response =
         new RegisterUserUseCase.Output(1L, 10L, "test@example.com");
 
     given(registerUserUseCase.execute(any())).willReturn(response);
@@ -78,9 +78,9 @@ class UserControllerTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {"invalidMail.com", "invalid", "user@", "@gmail.com"})
-  void 유효하지_않은_이메일이_주어지면_400과_필드_오류를_응답한다(String invalidEmail) throws Exception {
+  void 유효하지_않은_이메일이_주어지면_400과_필드_오류를_응답한다(final String invalidEmail) throws Exception {
     // Given
-    RegisterUserUseCase.Input request = new RegisterUserUseCase.Input(invalidEmail, "Password123!");
+    final RegisterUserUseCase.Input request = new RegisterUserUseCase.Input(invalidEmail, "Password123!");
 
     // When / Then
     mockMvc
@@ -97,9 +97,9 @@ class UserControllerTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"password1", "!", "P!1"})
-  void 비밀번호_정책을_위반한_가입_요청이_주어지면_400을_응답한다(String invalidPassword) throws Exception {
+  void 비밀번호_정책을_위반한_가입_요청이_주어지면_400을_응답한다(final String invalidPassword) throws Exception {
     // Given
-    RegisterUserUseCase.Input request =
+    final RegisterUserUseCase.Input request =
         new RegisterUserUseCase.Input("valid@email.com", invalidPassword);
 
     willThrow(new ApiException(CustomErrorCode.INVALID_PASSWORD))

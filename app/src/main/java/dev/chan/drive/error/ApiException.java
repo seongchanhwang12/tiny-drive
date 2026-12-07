@@ -6,12 +6,12 @@ import lombok.Getter;
 public class ApiException extends RuntimeException {
   private final ErrorCode errorCode;
 
-  public ApiException(ErrorCode errorCode, String message) {
+  public ApiException(final ErrorCode errorCode, final String message) {
     super(message);
     this.errorCode = errorCode;
   }
 
-  public ApiException(ErrorCode errorCode) {
+  public ApiException(final ErrorCode errorCode) {
     super(errorCode.message());
     this.errorCode = errorCode;
   }

@@ -25,11 +25,11 @@ public class ItemRepositoryTest {
   @Test
   void 드라이브_ID와_루트_폴더가_저장되면_해당_루트_폴더를_조회한다() {
     // Given
-    long driveId = 1L;
-    ItemName itemName = ItemName.of("개인문서함");
+    final long driveId = 1L;
+    final ItemName itemName = ItemName.of("개인문서함");
 
     // When
-    DriveItem root =
+    final DriveItem root =
         DriveItem.builder()
             .driveId(1L)
             .parentId(null)
@@ -40,7 +40,7 @@ public class ItemRepositoryTest {
             .build();
 
     itemRepository.save(root);
-    DriveItem foundRoot = itemRepository.findByDriveIdAndParentIdIsNull(driveId).orElseThrow();
+    final DriveItem foundRoot = itemRepository.findByDriveIdAndParentIdIsNull(driveId).orElseThrow();
 
     // Then
     assertThat(foundRoot).isEqualTo(root);
@@ -52,24 +52,24 @@ public class ItemRepositoryTest {
   @Test
   void 부모_ID가_주어지면_해당_폴더의_직접_자식_이름만_조회한다() {
     // Given
-    long userId = 1L;
+    final long userId = 1L;
 
-    DriveItem parentA = DriveItemFixture.folder(0L, "folder1", userId);
+    final DriveItem parentA = DriveItemFixture.folder(0L, "folder1", userId);
 
     itemRepository.save(parentA);
 
-    DriveItem child1 =
+    final DriveItem child1 =
         DriveItem.createUnder(parentA, ItemName.of("memo1.txt"), "text/plain", 10L, userId);
 
-    DriveItem child2 =
+    final DriveItem child2 =
         DriveItem.createUnder(parentA, ItemName.of("memo2.txt"), "text/plain", 10L, userId);
 
     itemRepository.saveAll(List.of(child1, child2));
 
-    DriveItem parentB = DriveItemFixture.folder(999L, "folder2", userId);
+    final DriveItem parentB = DriveItemFixture.folder(999L, "folder2", userId);
     itemRepository.save(parentB);
 
-    DriveItem other1 =
+    final DriveItem other1 =
         DriveItem.createUnder(parentB, ItemName.of("other.txt"), "text/plain", 10L, userId);
 
     itemRepository.saveAll(List.of(parentB, other1));
@@ -78,7 +78,7 @@ public class ItemRepositoryTest {
     entityManager.clear();
 
     // When
-    Set<ItemName> existingNames = itemRepository.findNamesByParentId(parentA.getId());
+    final Set<ItemName> existingNames = itemRepository.findNamesByParentId(parentA.getId());
 
     // Then
     assertThat(existingNames)

@@ -26,9 +26,9 @@ public class ParentFolderResolver {
    * @param userId - 사용자 ID
    * @return
    */
-  public DriveItem resolve(Long parentId, Long userId) {
+  public DriveItem resolve(final Long parentId, final Long userId) {
     if (parentId == null) {
-      Drive drive =
+      final Drive drive =
           driveRepository
               .findByOwnerId(userId)
               .orElseThrow(
@@ -39,7 +39,7 @@ public class ParentFolderResolver {
           .orElseThrow(
               () -> new ApiException(CustomErrorCode.ROOT_NOT_FOUND, "driveId = " + drive.getId()));
     }
-    DriveItem parent = itemRepository
+    final DriveItem parent = itemRepository
         .findById(parentId)
         .orElseThrow(() -> new ApiException(CommonErrorCode.NOT_FOUND, "parentId = " + parentId));
 

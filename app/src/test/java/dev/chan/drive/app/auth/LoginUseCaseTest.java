@@ -78,7 +78,7 @@ class LoginUseCaseTest {
     given(tokenProvider.issue(principal)).willReturn(accessToken);
 
     // When
-    AccessToken result = sut.execute(new LoginUseCase.Input(EMAIL, RAW_PASSWORD));
+    final AccessToken result = sut.execute(new LoginUseCase.Input(EMAIL, RAW_PASSWORD));
 
     // Then
     assertThat(result.value()).isEqualTo("token");

@@ -9,7 +9,7 @@ import java.util.Set;
 @Component
 public class ItemNameResolver {
 
-  public ItemName resolve(ItemName itemName, Set<ItemName> existingNames) {
+  public ItemName resolve(final ItemName itemName, final Set<ItemName> existingNames) {
     if (!existingNames.contains(itemName)) return itemName;
     int index = 1;
     ItemName candidate;

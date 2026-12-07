@@ -21,7 +21,7 @@ class JwtTokenProviderTest {
 
   @BeforeEach
   void setUp() {
-    SecretKey key = Jwts.SIG.HS256.key().build();
+    final SecretKey key = Jwts.SIG.HS256.key().build();
     properties = new JwtProperties("tiny-drive", "test-secret-key", Duration.ofMinutes(30));
 
     sut = new JwtTokenProvider(key, properties);
@@ -30,12 +30,12 @@ class JwtTokenProviderTest {
   @Test
   void 유효한_주체가_주어지면_토큰을_발급하고_주체를_복원한다() {
     // Given
-    Long userId = 1L;
-    Principal principal = new Principal(userId);
+    final Long userId = 1L;
+    final Principal principal = new Principal(userId);
 
     // When
-    AccessToken token = sut.issue(principal);
-    Principal extracted = sut.extractPrincipal(token.value());
+    final AccessToken token = sut.issue(principal);
+    final Principal extracted = sut.extractPrincipal(token.value());
 
     // Then
     assertThat(token.value()).isNotBlank();
@@ -47,12 +47,12 @@ class JwtTokenProviderTest {
   @Test
   void 발급된_토큰이_주어지면_subject를_추출한다() {
     // Given
-    Long userId = 1L;
-    Principal principal = new Principal(userId);
-    AccessToken issue = sut.issue(principal);
+    final Long userId = 1L;
+    final Principal principal = new Principal(userId);
+    final AccessToken issue = sut.issue(principal);
 
     // When
-    Principal result = sut.extractPrincipal(issue.value());
+    final Principal result = sut.extractPrincipal(issue.value());
 
     // Then
     assertThat(result.getSubject()).isEqualTo("1");
@@ -68,13 +68,13 @@ class JwtTokenProviderTest {
   @Test
   void 다른_비밀키로_발급된_토큰이_주어지면_검증을_거부한다() {
     // Given
-    Long userId = 1L;
-    Principal principal = new Principal(userId);
-    AccessToken issue = sut.issue(principal);
+    final Long userId = 1L;
+    final Principal principal = new Principal(userId);
+    final AccessToken issue = sut.issue(principal);
 
     // When
-    SecretKey otherKey = Jwts.SIG.HS256.key().build();
-    JwtTokenProvider otherIssuer = new JwtTokenProvider(otherKey, properties);
+    final SecretKey otherKey = Jwts.SIG.HS256.key().build();
+    final JwtTokenProvider otherIssuer = new JwtTokenProvider(otherKey, properties);
 
     // Then
     assertThatThrownBy(() -> otherIssuer.extractPrincipal(issue.value()))

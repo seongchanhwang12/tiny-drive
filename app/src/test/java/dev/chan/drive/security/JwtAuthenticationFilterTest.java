@@ -58,7 +58,7 @@ class JwtAuthenticationFilterTest {
   @Test
   void 유효하지_않은_토큰이_주어지면_401을_반환한다() throws Exception {
     // Given
-    String token = "Bearer invalid-token";
+    final String token = "Bearer invalid-token";
 
     // When / Then
     mockMvc
@@ -70,7 +70,7 @@ class JwtAuthenticationFilterTest {
   @Test
   void 유효한_토큰이_주어지면_보호된_API에_접근할_수_있다() throws Exception {
     // Given
-    AccessToken token = jwtTokenProvider.issue(new Principal(1L));
+    final AccessToken token = jwtTokenProvider.issue(new Principal(1L));
 
     // When / Then
     mockMvc
@@ -97,7 +97,7 @@ class JwtAuthenticationFilterTest {
   @Test
   void 로그인_API는_토큰이_없어도_인증_필터를_통과한다() throws Exception {
     // Given
-    LoginUseCase.Input request = new LoginUseCase.Input("test@test.com", "Password1!");
+    final LoginUseCase.Input request = new LoginUseCase.Input("test@test.com", "Password1!");
 
     // When / Then
     mockMvc

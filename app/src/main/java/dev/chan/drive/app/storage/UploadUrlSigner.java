@@ -17,18 +17,18 @@ public class UploadUrlSigner implements StoragePort {
   private final AwsProperties properties;
 
   @Override
-  public PresignedUpload createPutUrl(String objectKey, String contentType) {
+  public PresignedUpload createPutUrl(final String objectKey, final String contentType) {
     Guard.notBlank(objectKey, "objectKey");
     Guard.notBlank(contentType, "contentType");
 
-    PutObjectRequest putObjectRequest =
+    final PutObjectRequest putObjectRequest =
         PutObjectRequest.builder()
             .bucket(properties.bucket())
             .key(objectKey)
             .contentType(contentType)
             .build();
 
-    PresignedPutObjectRequest signed =
+    final PresignedPutObjectRequest signed =
         presigner.presignPutObject(
             PutObjectPresignRequest.builder()
                 .signatureDuration(properties.presignedUrlTtl())

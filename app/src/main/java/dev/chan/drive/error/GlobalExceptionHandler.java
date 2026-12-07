@@ -47,7 +47,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
   private ResponseEntity<Object> handleErrorResponse(
       final BindException ex, final ErrorCode errorCode) {
 
-    List<FieldErrorResponse> errors =
+    final List<FieldErrorResponse> errors =
         ex.getFieldErrors().stream().map(FieldErrorResponse::from).toList();
 
     return ResponseEntity.status(errorCode.httpStatus())

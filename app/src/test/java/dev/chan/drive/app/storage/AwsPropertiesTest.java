@@ -12,7 +12,7 @@ class AwsPropertiesTest {
 
   @ParameterizedTest
   @MethodSource("validTtls")
-  void TTL은_0일보다_크고_7일_이하여야한다(Duration ttl) {
+  void TTL은_0일보다_크고_7일_이하여야한다(final Duration ttl) {
     assertThatCode(() -> new AwsProperties("test-bucket", "ap-northeast-2", ttl))
         .doesNotThrowAnyException();
   }
@@ -23,7 +23,7 @@ class AwsPropertiesTest {
 
   @ParameterizedTest
   @MethodSource("invalidTtls")
-  void 유효하지_않은_TTL을_검증한다(Duration ttl) {
+  void 유효하지_않은_TTL을_검증한다(final Duration ttl) {
     assertThatThrownBy(() -> new AwsProperties("test-bucket", "ap-northeast-2", ttl))
         .isInstanceOf(IllegalArgumentException.class);
   }

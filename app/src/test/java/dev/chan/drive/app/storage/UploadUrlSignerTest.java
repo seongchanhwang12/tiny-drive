@@ -33,7 +33,7 @@ class UploadUrlSignerTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {" "})
-  void 파일키와_컨텐트_타입이_비어있으면_presigned_URL을_발급하지_않는다(String objectKey) {
+  void 파일키와_컨텐트_타입이_비어있으면_presigned_URL을_발급하지_않는다(final String objectKey) {
     assertThatThrownBy(() -> sut.createPutUrl(objectKey, "text/plain"))
         .isInstanceOf(IllegalArgumentException.class);
   }
@@ -41,7 +41,7 @@ class UploadUrlSignerTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {" "})
-  void 컨텐트_타입이_비어있으면_presigned_url을_발급하지_않는다(String contentType) {
+  void 컨텐트_타입이_비어있으면_presigned_url을_발급하지_않는다(final String contentType) {
     assertThatThrownBy(() -> sut.createPutUrl("f-123", contentType))
         .isInstanceOf(IllegalArgumentException.class);
   }
@@ -51,7 +51,7 @@ class UploadUrlSignerTest {
     // given
     final URL expectedUri =
         URI.create("https://example-bucket.s3.amazonaws.com/test-key?signature=dummy").toURL();
-    Instant expectedExpiration = Instant.parse("2026-12-01T00:10:00Z");
+    final Instant expectedExpiration = Instant.parse("2026-12-01T00:10:00Z");
 
     given(properties.bucket()).willReturn("tiny-drive-uploads-dev-abc123");
 
@@ -62,7 +62,7 @@ class UploadUrlSignerTest {
     given(signedRequest.expiration()).willReturn(expectedExpiration);
 
     // when
-    PresignedUpload result = sut.createPutUrl("file-1234-5678", "text/plain");
+    final PresignedUpload result = sut.createPutUrl("file-1234-5678", "text/plain");
 
     // then
     assertThat(result.url()).isEqualTo(expectedUri);

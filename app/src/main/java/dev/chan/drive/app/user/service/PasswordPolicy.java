@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class PasswordPolicy {
-  public void validate(String pw) {
+  public void validate(final String pw) {
 
     if (pw == null
         || pw.isBlank()
@@ -18,11 +18,11 @@ public class PasswordPolicy {
     }
   }
 
-  private boolean containsSpecialCharacter(String pw) {
+  private boolean containsSpecialCharacter(final String pw) {
     return pw.chars().anyMatch(ch -> !Character.isLetterOrDigit(ch));
   }
 
-  private boolean containsUppercase(String pw) {
+  private boolean containsUppercase(final String pw) {
     return pw.chars().anyMatch(Character::isUpperCase);
   }
 }

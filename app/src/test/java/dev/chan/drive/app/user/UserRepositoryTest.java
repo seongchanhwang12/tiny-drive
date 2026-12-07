@@ -20,11 +20,11 @@ class UserRepositoryTest {
   @Test
   void 이메일을_가진_회원이_저장되면_해당_이메일의_존재를_확인한다() {
     // Given
-    User user = User.builder().email("valid@email.com").pw("Password12!").build();
+    final User user = User.builder().email("valid@email.com").pw("Password12!").build();
 
     // When
-    User save = userRepository.save(user);
-    boolean result = userRepository.existsByEmail("valid@email.com");
+    final User save = userRepository.save(user);
+    final boolean result = userRepository.existsByEmail("valid@email.com");
 
     // Then
     assertThat(result).isTrue();

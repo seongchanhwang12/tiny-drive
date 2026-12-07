@@ -34,9 +34,9 @@ public class JwtTokenProvider {
     return new AccessToken(value, "Bearer", expireSeconds);
   }
 
-  public Principal extractPrincipal(String token) {
+  public Principal extractPrincipal(final String token) {
     try {
-      String subject =
+      final String subject =
           Jwts.parser()
               .verifyWith(secretKey)
               .requireIssuer(jwtProperties.issuer())
@@ -46,7 +46,7 @@ public class JwtTokenProvider {
               .getSubject();
 
       return new Principal(Long.valueOf(subject));
-    } catch (JwtException | IllegalArgumentException e) {
+    } catch (final JwtException | IllegalArgumentException e) {
       throw new BadCredentialsException("Invalid token", e);
     }
   }

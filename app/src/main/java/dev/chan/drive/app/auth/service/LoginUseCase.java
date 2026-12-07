@@ -35,7 +35,7 @@ public class LoginUseCase {
             .filter(u -> passwordEncoder.matches(rawPw, u.getPw()))
             .orElseThrow(() -> new ApiException(CustomErrorCode.INVALID_CREDENTIALS));
 
-    Principal principal = Principal.from(user);
+    final Principal principal = Principal.from(user);
     return tokenProvider.issue(principal);
   }
 }

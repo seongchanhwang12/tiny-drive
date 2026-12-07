@@ -18,7 +18,7 @@ class UserTest {
   @Test
   void 유효한_이메일과_비밀번호가_주어지면_사용자가_생성된다() {
     // When
-    User user = User.register(VALID_EMAIL, VALID_PASSWORD);
+    final User user = User.register(VALID_EMAIL, VALID_PASSWORD);
 
     // Then
     // Then
