@@ -10,6 +10,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -34,6 +35,7 @@ class ItemControllerTest {
 
   @Autowired MockMvc mockMvc;
   @MockitoBean CreateItemService createItemService;
+  @MockitoBean ReadItemService readItemService;
   private static final String VALID_BODY =
       """
       {"parentId": 10, "mimeType": "text/plain", "fileName": "test.txt", "fileSize": 1024}
@@ -105,5 +107,55 @@ class ItemControllerTest {
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(createItemService);
+  }
+
+  @Test
+  @WithMockLoginUser(id = 24L)
+  void 목록_조회에_부모_ID가_없으면_400이고_서비스를_호출하지_않는다() throws Exception {
+    mockMvc.perform(get("/api/v1/items")).andExpect(status().isBadRequest());
+
+    verifyNoInteractions(readItemService);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"", "0", "-1", "abc"})
+  @WithMockLoginUser(id = 24L)
+  void 목록_조회_부모_ID가_비어있거나_양수가_아니면_400이고_서비스를_호출하지_않는다(
+      final String parentId) throws Exception {
+    mockMvc
+        .perform(get("/api/v1/items").param("parentId", parentId))
+        .andExpect(status().isBadRequest());
+
+    verifyNoInteractions(readItemService);
+  }
+
+  @Test
+  @WithMockLoginUser(id = 24L)
+  void 목록_조회는_로그인한_사용자의_부모_ID를_서비스에_전달한다() throws Exception {
+    given(readItemService.list(24L, 10L)).willReturn(java.util.List.of(DriveItemFixture.file(10L, "memo.txt", 24L)));
+
+    mockMvc
+        .perform(get("/api/v1/items").param("parentId", "10"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.items[0].name").value("memo.txt"))
+        .andExpect(jsonPath("$.items[0].mimeType").value("text/plain"))
+        .andExpect(jsonPath("$.items[0].size").value(10))
+        .andExpect(jsonPath("$.items[0].type").doesNotExist())
+        .andExpect(jsonPath("$.items[0].extension").doesNotExist())
+        .andExpect(jsonPath("$.items[0].trashed").value(false));
+  }
+
+  @Test
+  @WithMockLoginUser(id = 24L)
+  void 상세_조회는_요청한_아이템의_응답_DTO를_반환한다() throws Exception {
+    given(readItemService.get(24L, 1L)).willReturn(DriveItemFixture.file(10L, "memo.txt", 24L));
+
+    mockMvc
+        .perform(get("/api/v1/items/1"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.itemId").value(1))
+        .andExpect(jsonPath("$.name").value("memo.txt"))
+        .andExpect(jsonPath("$.owner.userId").value(24))
+        .andExpect(jsonPath("$.trashed").value(false));
   }
 }

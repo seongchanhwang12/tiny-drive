@@ -1,9 +1,13 @@
 package dev.chan.drive.app.item.repository;
 
 import dev.chan.drive.app.item.domain.ItemName;
+import dev.chan.drive.app.item.domain.DriveItem;
 
+import java.util.List;
 import java.util.Set;
 
 public interface ItemRepositoryCustom {
-  Set<ItemName> findNamesByParentId(long parentId);
+  Set<ItemName> findNamesByParentId(final long parentId);
+
+  List<DriveItem> findVisibleChildren(final long parentId, final long ownerId);
 }

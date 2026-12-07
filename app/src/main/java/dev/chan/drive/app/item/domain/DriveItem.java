@@ -4,6 +4,7 @@ import dev.chan.drive.app.common.BaseEntity;
 import dev.chan.drive.app.common.Guard;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
+import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import lombok.*;
@@ -37,10 +38,12 @@ public class DriveItem extends BaseEntity {
   private long size;
   private long ownerId;
   private String fileKey;
+  @Column(nullable = false)
+  private boolean trashed;
 
   @Builder
   private DriveItem(
-      Long driveId, Long parentId, ItemName name, String mimeType, long size, Long ownerId) {
+      final Long driveId, final Long parentId, final ItemName name, final String mimeType, final long size, final Long ownerId) {
 
     this.driveId = Guard.notNull(driveId);
     this.parentId = parentId;
@@ -48,11 +51,12 @@ public class DriveItem extends BaseEntity {
     this.mimeType = Guard.notNull(mimeType);
     this.size = size;
     this.ownerId = Guard.notNull(ownerId);
+    this.trashed = false;
     validate(size);
     this.fileKey = isFolder() ? null : UUID.randomUUID().toString();
   }
 
-  public static DriveItem createRoot(long driveId, long userId) {
+  public static DriveItem createRoot(final long driveId, final long userId) {
     return DriveItem.builder()
         .driveId(driveId)
         .ownerId(userId)
@@ -75,8 +79,8 @@ public class DriveItem extends BaseEntity {
    * @throws ApiException 부모 항목이 폴더가 아닌 경우
    */
   public static DriveItem createUnder(
-      DriveItem parent, ItemName newItemName, String mimeType, long size, Long ownerId) {
-    String normalizedMimeType = normalize(mimeType);
+      final DriveItem parent, final ItemName newItemName, final String mimeType, final long size, final Long ownerId) {
+    final String normalizedMimeType = normalize(mimeType);
 
     if (!parent.isFolder()) {
       throw new ApiException(CommonErrorCode.INVALID_STATE, "Parent item must be a folder.");
@@ -89,9 +93,9 @@ public class DriveItem extends BaseEntity {
   /** mimeType 을 정규화해 정규화한 값을 반환한다 */
   private static String normalize(final String raw) {
     try {
-      MimeType parsed = MimeTypeUtils.parseMimeType(raw);
+      final MimeType parsed = MimeTypeUtils.parseMimeType(raw);
       return parsed.getType() + "/" + parsed.getSubtype();
-    } catch (InvalidMimeTypeException e) {
+    } catch (final InvalidMimeTypeException e) {
       throw new ApiException(CommonErrorCode.INVALID_PARAM, "invalid mimeType = " + raw);
     }
   }
@@ -104,7 +108,7 @@ public class DriveItem extends BaseEntity {
    * @param size 항목의 크기(바이트)
    * @throws ApiException MIME 타입 또는 크기가 유효하지 않은 경우
    */
-  private void validate(long size) {
+  private void validate(final long size) {
     if (!ALLOWED_MIME_TYPES.contains(mimeType)) {
       throw new ApiException(
           CommonErrorCode.INVALID_PARAM, "unsupported mimeType. mimeType = " + mimeType);
