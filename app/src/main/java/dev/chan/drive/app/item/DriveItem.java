@@ -2,24 +2,21 @@ package dev.chan.drive.app.item;
 
 import dev.chan.drive.app.common.BaseEntity;
 import dev.chan.drive.app.common.Guard;
-import dev.chan.drive.app.drive.Drive;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
-import dev.chan.drive.error.CustomErrorCode;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import lombok.*;
 import org.springframework.util.InvalidMimeTypeException;
 import org.springframework.util.MimeType;
 import org.springframework.util.MimeTypeUtils;
 
 import java.util.Set;
+import java.util.UUID;
 
 @Getter
 @Setter(AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 public class DriveItem extends BaseEntity {
 
@@ -39,6 +36,7 @@ public class DriveItem extends BaseEntity {
 
   private long size;
   private long ownerId;
+  private String fileKey;
 
   @Builder
   private DriveItem(
@@ -51,6 +49,7 @@ public class DriveItem extends BaseEntity {
     this.size = size;
     this.ownerId = Guard.notNull(ownerId);
     validate(size);
+    this.fileKey = isFolder() ? null : UUID.randomUUID().toString();
   }
 
   public static DriveItem createRoot(long driveId, long userId) {

@@ -23,7 +23,15 @@ public class ItemRepositoryTest {
     ItemName itemName = ItemName.of("개인문서함");
 
     // When
-    DriveItem root = new DriveItem(1L, null, itemName, CustomMimeTypes.FOLDER, 0L, 1L);
+    DriveItem root =
+        DriveItem.builder()
+            .driveId(1L)
+            .parentId(null)
+            .name(itemName)
+            .mimeType(CustomMimeTypes.FOLDER)
+            .size(0L)
+            .ownerId(1L)
+            .build();
 
     itemRepository.save(root);
     DriveItem foundRoot = itemRepository.findByDriveIdAndParentIdIsNull(driveId).orElseThrow();
