@@ -34,7 +34,7 @@ public class RegisterUserUseCase {
       @NotBlank(message = "Password is required") String pw) {}
 
   public record Output(long driveId, long userId, String email) {
-    public static Output of(User user, Drive drive) {
+    public static Output of(final User user, final Drive drive) {
       return new Output(drive.getId(), user.getId(), user.getEmail());
     }
   }

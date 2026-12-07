@@ -24,9 +24,9 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
   @Override
   public void commence(
-      HttpServletRequest request,
-      HttpServletResponse response,
-      AuthenticationException authException)
+      final HttpServletRequest request,
+      final HttpServletResponse response,
+      final AuthenticationException authException)
       throws IOException, ServletException {
 
     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

@@ -31,8 +31,8 @@ public final class ItemName {
    * @return
    */
   public static ItemName of(final String value) {
-    String itemName = Guard.notBlank(value, "itemName").trim();
-    String normalizedName = Normalizer.normalize(itemName, Normalizer.Form.NFC);
+    final String itemName = Guard.notBlank(value, "itemName").trim();
+    final String normalizedName = Normalizer.normalize(itemName, Normalizer.Form.NFC);
 
     if (normalizedName.endsWith("."))
       throw new IllegalArgumentException(
@@ -45,7 +45,7 @@ public final class ItemName {
     return new ItemName(normalizedName);
   }
 
-  public ItemName withIndex(int index) {
+  public ItemName withIndex(final int index) {
     Guard.positive(index, "item name index");
     return ItemName.of(base() + " (" + index + ")" + extWithDot());
   }
@@ -73,7 +73,7 @@ public final class ItemName {
    * 확장자는 "json"이다.
    */
   private boolean hasExt() {
-    int dot = extIndex();
+    final int dot = extIndex();
     return dot > 0 && dot < value.length() - 1;
   }
 

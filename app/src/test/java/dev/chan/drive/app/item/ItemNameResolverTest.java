@@ -19,11 +19,11 @@ class ItemNameResolverTest {
   @Test
   void 기존_이름과_중복되지_않으면_원래_이름을_유지한다() {
     // Given
-    ItemName originName = ItemName.of("memo.txt");
-    Set<ItemName> existingNames = Set.of(ItemName.of("file"));
+    final ItemName originName = ItemName.of("memo.txt");
+    final Set<ItemName> existingNames = Set.of(ItemName.of("file"));
 
     // When
-    ItemName suggestedName = sut.resolve(originName, existingNames);
+    final ItemName suggestedName = sut.resolve(originName, existingNames);
 
     // Then
     assertThat(suggestedName).isEqualTo(originName);
@@ -32,12 +32,12 @@ class ItemNameResolverTest {
   @Test
   void 이름과_연속된_중복_번호가_주어지면_다음_번호를_부여한다() {
     // Given
-    ItemName originName = ItemName.of("memo.txt");
-    Set<ItemName> existingNames =
+    final ItemName originName = ItemName.of("memo.txt");
+    final Set<ItemName> existingNames =
         Set.of(ItemName.of("memo.txt"), ItemName.of("memo (1).txt"), ItemName.of("memo (2).txt"));
 
     // When
-    ItemName uniqueName = sut.resolve(originName, existingNames);
+    final ItemName uniqueName = sut.resolve(originName, existingNames);
 
     // Then
     assertThat(uniqueName.getValue()).isEqualTo("memo (3).txt");

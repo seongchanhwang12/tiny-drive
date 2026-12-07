@@ -17,13 +17,13 @@ public class JpaConfig {
   @Bean
   AuditorAware<Long> auditorProvider() {
     return () -> {
-      Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+      final Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
       if (authentication == null || !authentication.isAuthenticated()) {
         return Optional.empty();
       }
 
-      Object principal = authentication.getPrincipal();
+      final Object principal = authentication.getPrincipal();
 
       if (!(principal instanceof Principal(Long userId))) {
         return Optional.empty();

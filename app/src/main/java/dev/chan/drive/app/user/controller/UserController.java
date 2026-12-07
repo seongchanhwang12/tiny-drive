@@ -18,7 +18,7 @@ public class UserController {
   private final RegisterUserUseCase registerUserUseCase;
 
   @PostMapping("/users")
-  public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterUserUseCase.Input input) {
+  public ResponseEntity<?> registerUser(final @Valid @RequestBody RegisterUserUseCase.Input input) {
     return ResponseEntity.status(HttpStatus.CREATED).body(registerUserUseCase.execute(input));
   }
 }

@@ -13,7 +13,7 @@ class DriveTest {
   @Test
   void 개인_문서함이_생성되면_사용량은_0이고_사용가능_용량은_50GB로_초기화된다() {
     // When
-    Drive personalDrive = Drive.personal(1L);
+    final Drive personalDrive = Drive.personal(1L);
 
     // Then
     assertThat(personalDrive.getUsedBytes()).isZero();

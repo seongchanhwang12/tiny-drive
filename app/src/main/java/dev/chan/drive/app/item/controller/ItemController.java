@@ -1,11 +1,13 @@
 package dev.chan.drive.app.item.controller;
 
 import dev.chan.drive.app.item.service.CreateItemService;
+import dev.chan.drive.app.item.service.ReadItemService;
 
 import static dev.chan.drive.app.item.service.CreateItemService.*;
 
 import dev.chan.drive.app.auth.domain.Principal;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -13,6 +15,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RequestMapping("/api/v1/")
 @RestController
@@ -20,6 +25,21 @@ import org.springframework.web.bind.annotation.RestController;
 public class ItemController {
 
   private final CreateItemService createItemService;
+  private final ReadItemService readItemService;
+
+  @GetMapping("/items")
+  public ResponseEntity<ListItemsResponse> list(
+      @AuthenticationPrincipal final Principal principal,
+      @RequestParam @Positive final long parentId) {
+    return ResponseEntity.ok(
+        ListItemsResponse.from(readItemService.list(principal.userId(), parentId)));
+  }
+
+  @GetMapping("/items/{itemId}")
+  public ResponseEntity<GetItemResponse> get(
+      @AuthenticationPrincipal final Principal principal, @PathVariable final long itemId) {
+    return ResponseEntity.ok(GetItemResponse.from(readItemService.get(principal.userId(), itemId)));
+  }
 
   @PostMapping("/items")
   public ResponseEntity<Object> create(

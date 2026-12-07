@@ -50,7 +50,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       // securityContextHolderFilter 가 등록되어 있으므로, 새로 생성하지않고 홀더에서 바로 꺼내서 사용합니다.
       final SecurityContext context = SecurityContextHolder.getContext();
       context.setAuthentication(authentication);
-    } catch (AuthenticationException e) {
+    } catch (final AuthenticationException e) {
       SecurityContextHolder.clearContext();
       entryPoint.commence(request, response, e);
       return;

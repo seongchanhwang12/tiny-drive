@@ -76,7 +76,7 @@ class AuthControllerTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {" ", "   ", "\t", "\n"})
-  void 이메일이_비어있는_요청이_주어지면_400을_반환하고_유스케이스를_호출하지_않는다(String invalidEmail) throws Exception {
+  void 이메일이_비어있는_요청이_주어지면_400을_반환하고_유스케이스를_호출하지_않는다(final String invalidEmail) throws Exception {
     // Given
     final LoginUseCase.Input input = new LoginUseCase.Input(invalidEmail, VALID_PASSWORD);
 
@@ -94,7 +94,7 @@ class AuthControllerTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {" ", "   ", "\t", "\n"})
-  void 비밀번호가_비어있는_요청이_주어지면_400을_반환하고_유스케이스를_호출하지_않는다(String invalidPassword) throws Exception {
+  void 비밀번호가_비어있는_요청이_주어지면_400을_반환하고_유스케이스를_호출하지_않는다(final String invalidPassword) throws Exception {
     // Given
     final LoginUseCase.Input input = new LoginUseCase.Input(VALID_EMAIL, invalidPassword);
 

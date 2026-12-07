@@ -19,12 +19,12 @@ public class User extends BaseEntity {
   @Column(nullable = false)
   private String pw;
 
-  private User(String email, String pw) {
+  private User(final String email, final String pw) {
     this.email = email;
     this.pw = pw;
   }
 
-  public static User register(String email, String pw) {
+  public static User register(final String email, final String pw) {
     return new User(email, pw);
   }
 }

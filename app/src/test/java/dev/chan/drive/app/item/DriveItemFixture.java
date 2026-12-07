@@ -15,12 +15,12 @@ public class DriveItemFixture {
   private static final long ANY_DRIVE_ID = 1L;
   public static final String ANY_FOLDER_NAME = "새폴더";
 
-  public static DriveItem rootFolder(long driveId, long userId) {
+  public static DriveItem rootFolder(final long driveId, final long userId) {
     return DriveItem.createRoot(driveId, userId);
   }
 
-  public static DriveItem file(long parentId, String name, long userId) {
-    DriveItem file =
+  public static DriveItem file(final long parentId, final String name, final long userId) {
+    final DriveItem file =
         DriveItem.builder()
             .driveId(ANY_DRIVE_ID)
             .name(ItemName.of(name))
@@ -35,13 +35,13 @@ public class DriveItemFixture {
     return file;
   }
 
-  public static DriveItem folderWithId(Long id, Long parentId, long userId) {
-    DriveItem item = folder(parentId, ANY_FOLDER_NAME, userId);
+  public static DriveItem folderWithId(final Long id, final Long parentId, final long userId) {
+    final DriveItem item = folder(parentId, ANY_FOLDER_NAME, userId);
     ReflectionTestUtils.setField(item, "id", id);
     return item;
   }
 
-  public static DriveItem folder(Long parentId, String name, long userId) {
+  public static DriveItem folder(final Long parentId, final String name, final long userId) {
     return DriveItem.builder()
         .driveId(ANY_DRIVE_ID)
         .name(ItemName.of(name))

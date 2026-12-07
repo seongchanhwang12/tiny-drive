@@ -28,7 +28,7 @@ class DriveItemTest {
   @Test
   void 파일이_부모로_주어지면_하위_항목_생성을_거부한다() {
     // Given
-    DriveItem parent =
+    final DriveItem parent =
         DriveItem.builder()
             .driveId(DRIVE_ID)
             .mimeType("application/octet-stream")
@@ -37,7 +37,7 @@ class DriveItemTest {
             .size(FILE_SIZE)
             .build();
 
-    long folderSize = 0L;
+    final long folderSize = 0L;
 
     // When / Then
     assertThatThrownBy(
@@ -48,11 +48,11 @@ class DriveItemTest {
   @Test
   void 폴더_MIME_타입이_주어지면_폴더를_생성한다() {
     // Given
-    DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
-    long size = 0L;
+    final DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
+    final long size = 0L;
 
     // When
-    DriveItem newItem =
+    final DriveItem newItem =
         DriveItem.createUnder(parent, FOLDER_NAME, FOLDER_MIME_TYPE, size, OWNER_ID);
 
     // Then
@@ -63,10 +63,10 @@ class DriveItemTest {
   @Test
   void 파일_생성시_fileKey를_생성한다() {
     // Given
-    DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
+    final DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
 
     // When
-    DriveItem newItem =
+    final DriveItem newItem =
         DriveItem.createUnder(parent, FILE_NAME, FILE_MIME_TYPE, FILE_SIZE, OWNER_ID);
 
     // Then
@@ -76,8 +76,8 @@ class DriveItemTest {
   @Test
   void 크기가_0이_아닌_폴더가_주어지면_생성을_거부한다() {
     // Given
-    DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
-    long size = 1024L;
+    final DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
+    final long size = 1024L;
 
     // When / Then
     assertThatThrownBy(
@@ -92,7 +92,7 @@ class DriveItemTest {
   @ValueSource(longs = {0, -1})
   void 파일_크기가_양수가_아니면_생성을_거부한다(final long fileSize) {
     // Given
-    DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
+    final DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
 
     // When / Then
     assertThatThrownBy(
@@ -103,8 +103,8 @@ class DriveItemTest {
   @Test
   void 지원하지_않는_MIME_타입이_주어지면_항목_생성을_거부한다() {
     // Given
-    DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
-    String unsupportedType = "application/unsupported";
+    final DriveItem parent = DriveItemFixture.rootFolder(1L, 1L);
+    final String unsupportedType = "application/unsupported";
 
     // When / Then
     assertThatThrownBy(

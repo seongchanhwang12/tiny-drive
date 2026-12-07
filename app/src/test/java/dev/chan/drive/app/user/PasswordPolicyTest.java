@@ -24,7 +24,7 @@ class PasswordPolicyTest {
   @ParameterizedTest
   @NullAndEmptySource
   @ValueSource(strings = {"invalid"})
-  void 비밀번호_정책을_충족하지_못하면_비밀번호를_거부한다(String rawPassword) {
+  void 비밀번호_정책을_충족하지_못하면_비밀번호를_거부한다(final String rawPassword) {
     // When / Then
     assertThatThrownBy(() -> policy.validate(rawPassword))
         .isInstanceOfSatisfying(

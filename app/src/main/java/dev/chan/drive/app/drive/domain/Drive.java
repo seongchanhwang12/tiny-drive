@@ -26,7 +26,7 @@ public class Drive extends BaseEntity {
   private long usedBytes;
   private long quotaBytes;
 
-  public static Drive personal(long ownerId) {
+  public static Drive personal(final long ownerId) {
     return new Drive(ownerId, DriveType.PERSONAL, 0L, DEFAULT_QUOTA_BYTES);
   }
 }

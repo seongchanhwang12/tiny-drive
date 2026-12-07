@@ -56,17 +56,17 @@ class RegisterUserUseCaseTest {
   @Test
   void register_user_success() {
     // given
-    RegisterUserUseCase.Input input = validInput();
+    final RegisterUserUseCase.Input input = validInput();
 
     given(passwordEncoder.encode(any())).willReturn(ENCODED_PASSWORD);
     given(userRepository.existsByEmail(input.email())).willReturn(false);
     given(userRepository.save(any(User.class))).willReturn(savedUser());
 
-    Drive personal = savedPersonalDrive();
+    final Drive personal = savedPersonalDrive();
     given(driveRepository.save(any(Drive.class))).willReturn(personal);
 
     // when
-    RegisterUserUseCase.Output output = registerUserUseCase.execute(input);
+    final RegisterUserUseCase.Output output = registerUserUseCase.execute(input);
 
     // then
     assertThat(output.userId()).isEqualTo(USER_ID);
@@ -79,10 +79,10 @@ class RegisterUserUseCaseTest {
     then(userRepository).should().save(any(User.class));
     then(driveRepository).should().save(any(Drive.class));
 
-    ArgumentCaptor<DriveItem> itemCaptor = ArgumentCaptor.forClass(DriveItem.class);
+    final ArgumentCaptor<DriveItem> itemCaptor = ArgumentCaptor.forClass(DriveItem.class);
 
     then(itemRepository).should().save(itemCaptor.capture());
-    DriveItem item = itemCaptor.getValue();
+    final DriveItem item = itemCaptor.getValue();
     assertThat(item.getDriveId()).isEqualTo(DRIVE_ID);
     assertThat(item.getOwnerId()).isEqualTo(USER_ID);
   }
@@ -112,13 +112,13 @@ class RegisterUserUseCaseTest {
   }
 
   private User savedUser() {
-    User user = User.register(VALID_EMAIL, VALID_PASSWORD);
+    final User user = User.register(VALID_EMAIL, VALID_PASSWORD);
     ReflectionTestUtils.setField(user, "id", 1L);
     return user;
   }
 
   private Drive savedPersonalDrive() {
-    Drive drive = Drive.builder().ownerId(USER_ID).type(DriveType.PERSONAL).build();
+    final Drive drive = Drive.builder().ownerId(USER_ID).type(DriveType.PERSONAL).build();
     ReflectionTestUtils.setField(drive, "id", 10L);
     return drive;
   }
