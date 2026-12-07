@@ -138,6 +138,13 @@ A change is invalid if it:
 
 ---
 
+## Java Coding Rules
+
+- Declare method and constructor parameters `final` when they are not reassigned.
+- Declare local variables `final` when they are not reassigned.
+
+---
+
 ## Test Conventions
 
 ### General
@@ -145,6 +152,12 @@ A change is invalid if it:
 - Prefer readable and behavior-focused tests.
 - Follow BDD-style test structure: given / when / then.
 - Use `@DisplayName` to describe business behavior.
+
+### Test-First Change Order
+
+- When changing existing production behavior, update or add the relevant test first.
+- Save the test change before modifying production code.
+- Write tests that verify the intended behavior.
 
 ### Mockito
 
@@ -165,6 +178,14 @@ then(userRepository)
  ```
 
 --- 
+
+## Git Conventions
+
+- Name issue branches with the format `{flag}/{no}-{verb}`.
+- Use the issue number for `{no}` and a short, meaningful English verb phrase for `{verb}`.
+- Example: `feat/28-get-item`.
+
+---
 
 ## Agent Behavioral Constraints
 
