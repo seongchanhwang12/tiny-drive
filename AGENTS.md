@@ -184,6 +184,8 @@ then(userRepository)
 - Name issue branches with the format `{flag}/{no}-{verb}`.
 - Use the issue number for `{no}` and a short, meaningful English verb phrase for `{verb}`.
 - Example: `feat/28-get-item`.
+- Write commit titles in Korean, except for the Conventional Commits flag.
+- Example: `feat: 아이템 목록 및 상세 조회 구현`.
 
 ---
 
