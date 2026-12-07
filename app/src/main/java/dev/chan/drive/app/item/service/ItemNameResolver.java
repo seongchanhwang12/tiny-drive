@@ -1,4 +1,6 @@
-package dev.chan.drive.app.item;
+package dev.chan.drive.app.item.service;
+
+import dev.chan.drive.app.item.domain.ItemName;
 
 import org.springframework.stereotype.Component;
 

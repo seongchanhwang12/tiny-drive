@@ -1,4 +1,8 @@
-package dev.chan.drive.app.item;
+package dev.chan.drive.app.item.repository;
+
+import dev.chan.drive.app.item.domain.QDriveItem;
+
+import dev.chan.drive.app.item.domain.ItemName;
 
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import java.util.HashSet;

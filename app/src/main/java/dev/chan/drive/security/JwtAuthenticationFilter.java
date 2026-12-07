@@ -1,6 +1,6 @@
 package dev.chan.drive.security;
 
-import dev.chan.drive.app.auth.Principal;
+import dev.chan.drive.app.auth.domain.Principal;
 import dev.chan.drive.config.JwtProperties;
 import dev.chan.drive.config.JwtTokenProvider;
 import dev.chan.drive.config.JwtTokenResolver;

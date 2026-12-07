@@ -6,9 +6,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.chan.drive.app.auth.AccessToken;
-import dev.chan.drive.app.auth.Principal;
-import dev.chan.drive.app.auth.LoginUseCase;
+import dev.chan.drive.app.auth.domain.AccessToken;
+import dev.chan.drive.app.auth.domain.Principal;
+import dev.chan.drive.app.auth.service.LoginUseCase;
 import dev.chan.drive.config.JwtTokenProvider;
 import dev.chan.drive.config.MySqlTestcontainersConfig;
 import org.junit.jupiter.api.Test;

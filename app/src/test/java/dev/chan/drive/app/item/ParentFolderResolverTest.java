@@ -1,5 +1,11 @@
 package dev.chan.drive.app.item;
 
+import dev.chan.drive.app.item.controller.*;
+import dev.chan.drive.app.item.service.*;
+import dev.chan.drive.app.item.domain.*;
+import dev.chan.drive.app.item.repository.*;
+
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -7,9 +13,9 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.never;
 
-import dev.chan.drive.app.drive.Drive;
+import dev.chan.drive.app.drive.domain.Drive;
 import dev.chan.drive.app.drive.DriveFixture;
-import dev.chan.drive.app.drive.DriveRepository;
+import dev.chan.drive.app.drive.repository.DriveRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
 import dev.chan.drive.error.CustomErrorCode;

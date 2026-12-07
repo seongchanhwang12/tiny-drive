@@ -1,4 +1,4 @@
-package dev.chan.drive.app.user;
+package dev.chan.drive.app.user.service;
 
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
