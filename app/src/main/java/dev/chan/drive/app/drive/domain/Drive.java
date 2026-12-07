@@ -1,4 +1,4 @@
-package dev.chan.drive.app.drive;
+package dev.chan.drive.app.drive.domain;
 
 import dev.chan.drive.app.common.BaseEntity;
 import jakarta.persistence.*;

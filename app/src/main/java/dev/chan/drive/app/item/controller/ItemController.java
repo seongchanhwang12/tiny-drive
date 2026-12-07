@@ -1,8 +1,10 @@
-package dev.chan.drive.app.item;
+package dev.chan.drive.app.item.controller;
 
-import static dev.chan.drive.app.item.CreateItemService.*;
+import dev.chan.drive.app.item.service.CreateItemService;
 
-import dev.chan.drive.app.auth.Principal;
+import static dev.chan.drive.app.item.service.CreateItemService.*;
+
+import dev.chan.drive.app.auth.domain.Principal;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,6 +1,6 @@
 package dev.chan.drive.security;
 
-import dev.chan.drive.app.auth.Principal;
+import dev.chan.drive.app.auth.domain.Principal;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;

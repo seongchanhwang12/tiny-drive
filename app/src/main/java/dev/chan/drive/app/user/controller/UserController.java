@@ -1,4 +1,6 @@
-package dev.chan.drive.app.user;
+package dev.chan.drive.app.user.controller;
+
+import dev.chan.drive.app.user.service.RegisterUserUseCase;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

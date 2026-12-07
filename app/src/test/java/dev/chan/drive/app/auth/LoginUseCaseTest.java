@@ -1,13 +1,18 @@
 package dev.chan.drive.app.auth;
 
+import dev.chan.drive.app.auth.controller.*;
+import dev.chan.drive.app.auth.service.*;
+import dev.chan.drive.app.auth.domain.*;
+
+
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 
-import dev.chan.drive.app.user.User;
-import dev.chan.drive.app.user.UserRepository;
+import dev.chan.drive.app.user.domain.User;
+import dev.chan.drive.app.user.repository.UserRepository;
 import dev.chan.drive.config.JwtTokenProvider;
 import dev.chan.drive.error.CustomErrorCode;
 import dev.chan.drive.error.ApiException;

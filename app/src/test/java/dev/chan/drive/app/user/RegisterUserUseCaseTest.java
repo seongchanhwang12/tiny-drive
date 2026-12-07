@@ -1,5 +1,11 @@
 package dev.chan.drive.app.user;
 
+import dev.chan.drive.app.user.controller.*;
+import dev.chan.drive.app.user.service.*;
+import dev.chan.drive.app.user.domain.*;
+import dev.chan.drive.app.user.repository.*;
+
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -7,13 +13,13 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.never;
 
-import dev.chan.drive.app.drive.Drive;
-import dev.chan.drive.app.drive.DriveType;
-import dev.chan.drive.app.item.DriveItem;
-import dev.chan.drive.app.item.ItemRepository;
+import dev.chan.drive.app.drive.domain.Drive;
+import dev.chan.drive.app.drive.domain.DriveType;
+import dev.chan.drive.app.item.domain.DriveItem;
+import dev.chan.drive.app.item.repository.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
-import dev.chan.drive.app.drive.DriveRepository;
+import dev.chan.drive.app.drive.repository.DriveRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

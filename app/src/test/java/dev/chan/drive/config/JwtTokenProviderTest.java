@@ -1,7 +1,7 @@
 package dev.chan.drive.config;
 
-import dev.chan.drive.app.auth.AccessToken;
-import dev.chan.drive.app.auth.Principal;
+import dev.chan.drive.app.auth.domain.AccessToken;
+import dev.chan.drive.app.auth.domain.Principal;
 import io.jsonwebtoken.Jwts;
 import javax.crypto.SecretKey;
 

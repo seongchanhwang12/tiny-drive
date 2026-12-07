@@ -1,4 +1,6 @@
-package dev.chan.drive.app.drive;
+package dev.chan.drive.app.drive.repository;
+
+import dev.chan.drive.app.drive.domain.Drive;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

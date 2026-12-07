@@ -1,6 +1,6 @@
-package dev.chan.drive.app.auth;
+package dev.chan.drive.app.auth.domain;
 
-import dev.chan.drive.app.user.User;
+import dev.chan.drive.app.user.domain.User;
 
 public record Principal(Long userId) {
   public static Principal from(User user) {

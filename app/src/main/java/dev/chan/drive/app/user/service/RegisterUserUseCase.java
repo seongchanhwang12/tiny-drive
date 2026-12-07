@@ -1,11 +1,14 @@
-package dev.chan.drive.app.user;
+package dev.chan.drive.app.user.service;
 
-import dev.chan.drive.app.drive.Drive;
-import dev.chan.drive.app.item.DriveItem;
-import dev.chan.drive.app.item.ItemRepository;
+import dev.chan.drive.app.user.domain.User;
+import dev.chan.drive.app.user.repository.UserRepository;
+
+import dev.chan.drive.app.drive.domain.Drive;
+import dev.chan.drive.app.item.domain.DriveItem;
+import dev.chan.drive.app.item.repository.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
-import dev.chan.drive.app.drive.DriveRepository;
+import dev.chan.drive.app.drive.repository.DriveRepository;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;

@@ -1,7 +1,10 @@
-package dev.chan.drive.app.item;
+package dev.chan.drive.app.item.service;
 
-import dev.chan.drive.app.drive.Drive;
-import dev.chan.drive.app.drive.DriveRepository;
+import dev.chan.drive.app.item.domain.DriveItem;
+import dev.chan.drive.app.item.repository.ItemRepository;
+
+import dev.chan.drive.app.drive.domain.Drive;
+import dev.chan.drive.app.drive.repository.DriveRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
 import dev.chan.drive.error.CustomErrorCode;

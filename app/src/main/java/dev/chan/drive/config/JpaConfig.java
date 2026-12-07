@@ -1,6 +1,6 @@
 package dev.chan.drive.config;
 
-import dev.chan.drive.app.auth.Principal;
+import dev.chan.drive.app.auth.domain.Principal;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.AuditorAware;

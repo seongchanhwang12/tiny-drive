@@ -1,4 +1,4 @@
-package dev.chan.drive.app.item;
+package dev.chan.drive.app.item.domain;
 
 import dev.chan.drive.app.common.BaseEntity;
 import dev.chan.drive.app.common.Guard;
