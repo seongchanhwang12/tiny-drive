@@ -63,4 +63,21 @@ public class ItemRepositoryCustomImpl implements ItemRepositoryCustom {
                 )
                 .execute();
     }
+
+    @Override
+    public void bulkUnTrash(List<Long> deleteItemIds, long userId) {
+        final QDriveItem item = QDriveItem.driveItem;
+
+        queryFactory
+                .update(item)
+                .set(item.status, ItemStatus.ACTIVE)
+                .set(item.lastModifiedAt, LocalDateTime.now())
+                .set(item.lastModifiedBy, userId)
+                .where(
+                        item.ownerId.eq(userId),
+                        item.status.eq(ItemStatus.TRASHED),
+                        item.id.in(deleteItemIds)
+                )
+                .execute();
+    }
 }
