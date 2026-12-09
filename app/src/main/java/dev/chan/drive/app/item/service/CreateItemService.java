@@ -1,6 +1,7 @@
 package dev.chan.drive.app.item.service;
 
 import dev.chan.drive.app.item.domain.DriveItem;
+import dev.chan.drive.app.item.domain.CustomMimeTypes;
 import dev.chan.drive.app.item.domain.ItemName;
 import dev.chan.drive.app.item.repository.ItemRepository;
 
@@ -11,6 +12,7 @@ import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CustomErrorCode;
 import jakarta.transaction.Transactional;
 import java.util.Set;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +43,12 @@ public class CreateItemService {
 
     final DriveItem newItem =
         DriveItem.createUnder(
-            parentFolder, suggestedName, command.mimeType(), command.size(), userId);
+            parentFolder,
+            suggestedName,
+            CustomMimeTypes.FOLDER.equals(command.mimeType()) ? null : UUID.randomUUID().toString(),
+            command.mimeType(),
+            command.size(),
+            userId);
     final DriveItem saved = itemRepository.save(newItem);
 
     if (newItem.isFolder()) {

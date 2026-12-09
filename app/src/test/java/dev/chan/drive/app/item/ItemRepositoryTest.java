@@ -59,10 +59,10 @@ public class ItemRepositoryTest {
     itemRepository.save(parentA);
 
     final DriveItem child1 =
-        DriveItem.createUnder(parentA, ItemName.of("memo1.txt"), "text/plain", 10L, userId);
+        DriveItem.createUnder(parentA, ItemName.of("memo1.txt"), java.util.UUID.randomUUID().toString(), "text/plain", 10L, userId);
 
     final DriveItem child2 =
-        DriveItem.createUnder(parentA, ItemName.of("memo2.txt"), "text/plain", 10L, userId);
+        DriveItem.createUnder(parentA, ItemName.of("memo2.txt"), java.util.UUID.randomUUID().toString(), "text/plain", 10L, userId);
 
     itemRepository.saveAll(List.of(child1, child2));
 
@@ -70,7 +70,7 @@ public class ItemRepositoryTest {
     itemRepository.save(parentB);
 
     final DriveItem other1 =
-        DriveItem.createUnder(parentB, ItemName.of("other.txt"), "text/plain", 10L, userId);
+        DriveItem.createUnder(parentB, ItemName.of("other.txt"), java.util.UUID.randomUUID().toString(), "text/plain", 10L, userId);
 
     itemRepository.saveAll(List.of(parentB, other1));
 
