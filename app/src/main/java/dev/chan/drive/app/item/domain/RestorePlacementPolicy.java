@@ -23,7 +23,7 @@ public class RestorePlacementPolicy {
         final List<Long> restoreFail = new ArrayList<>();
 
         for (final HierarchyRelation relation : relations) {
-            final long baseItemId = relation.baseItemId();
+            final long baseItemId = relation.target().id();
             final List<HierarchyItem> ancestors = relation.hierarchyItems();
 
             if (relation.existsUnavailableParent()) {
@@ -34,7 +34,7 @@ public class RestorePlacementPolicy {
             final boolean isRestoreUnderParent = ancestors.stream().allMatch(p -> p.status() == ItemStatus.ACTIVE)
                     || ancestors.stream().anyMatch(a -> a.depth() == 1
                     && a.status() == ItemStatus.TRASHED
-                    && restoreItemIds.contains(a.itemId()));
+                    && restoreItemIds.contains(a.id()));
 
             if (isRestoreUnderParent) {
                 restoreUnderOriginalParent.add(baseItemId);

@@ -30,8 +30,12 @@ class RestorePlacementPolicyTest {
         // given
         final List<Long> restoreItemIds = List.of(101L, 102L);
         given(hierarchyService.findAncestors(anySet())).willReturn(List.of(
-                new HierarchyRelation(101L, List.of(new HierarchyItem(1L, ItemStatus.ACTIVE, 1))),
-                new HierarchyRelation(102L, List.of(new HierarchyItem(1L, ItemStatus.ACTIVE, 1)))));
+                new HierarchyRelation(
+                        new HierarchyItem(101L, 1L, ItemStatus.TRASHED, 0),
+                        List.of(new HierarchyItem(1L, 0L, ItemStatus.ACTIVE, 1))),
+                new HierarchyRelation(
+                        new HierarchyItem(102L, 1L, ItemStatus.TRASHED, 0),
+                        List.of(new HierarchyItem(1L, 0L, ItemStatus.ACTIVE, 1)))));
 
         // when
         final RestorePlacementDecision result = sut.decidePlacements(restoreItemIds);
@@ -48,10 +52,14 @@ class RestorePlacementPolicyTest {
         // given
         final List<Long> restoreItemIds = List.of(101L, 102L);
         given(hierarchyService.findAncestors(anySet())).willReturn(List.of(
-                new HierarchyRelation(101L, List.of(
-                        new HierarchyItem(1L, ItemStatus.ACTIVE, 1),
-                        new HierarchyItem(10L, ItemStatus.PURGING, 2))),
-                new HierarchyRelation(102L, List.of(new HierarchyItem(1L, ItemStatus.ACTIVE, 1)))));
+                new HierarchyRelation(
+                        new HierarchyItem(101L, 10L, ItemStatus.TRASHED, 0),
+                        List.of(
+                                new HierarchyItem(1L, 0L, ItemStatus.ACTIVE, 1),
+                                new HierarchyItem(10L, 1L, ItemStatus.PURGING, 2))),
+                new HierarchyRelation(
+                        new HierarchyItem(102L, 1L, ItemStatus.TRASHED, 0),
+                        List.of(new HierarchyItem(1L, 0L, ItemStatus.ACTIVE, 1)))));
 
         // when
         final RestorePlacementDecision result = sut.decidePlacements(restoreItemIds);
@@ -67,12 +75,12 @@ class RestorePlacementPolicyTest {
         // given
         final List<Long> restoreItemIds = List.of(100L, 101L);
         given(hierarchyService.findAncestors(anySet())).willReturn(List.of(
-                new HierarchyRelation(100L, List.of(
-                        new HierarchyItem(10L, ItemStatus.ACTIVE, 1),
-                        new HierarchyItem(1L, ItemStatus.TRASHED, 2))),
-                new HierarchyRelation(101L, List.of(
-                        new HierarchyItem(10L, ItemStatus.ACTIVE, 1),
-                        new HierarchyItem(1L, ItemStatus.ACTIVE, 2)))));
+                new HierarchyRelation(new HierarchyItem(100L, 10L, ItemStatus.TRASHED, 0), List.of(
+                        new HierarchyItem(10L, 100L, ItemStatus.ACTIVE, 1),
+                        new HierarchyItem(1L, 10L, ItemStatus.TRASHED, 2))),
+                new HierarchyRelation(new HierarchyItem(101L, 10L, ItemStatus.TRASHED, 0), List.of(
+                        new HierarchyItem(10L, 1L, ItemStatus.ACTIVE, 1),
+                        new HierarchyItem(1L, 0L, ItemStatus.ACTIVE, 2)))));
 
         // when
         final RestorePlacementDecision result = sut.decidePlacements(restoreItemIds);
@@ -90,13 +98,17 @@ class RestorePlacementPolicyTest {
         final long childId = 101L;
         final List<Long> restoreItemIds = List.of(childId, parentId);
         given(hierarchyService.findAncestors(anySet())).willReturn(List.of(
-                new HierarchyRelation(parentId, List.of(
-                        new HierarchyItem(0L, ItemStatus.TRASHED, 2),
-                        new HierarchyItem(10L, ItemStatus.ACTIVE, 1))),
-                new HierarchyRelation(childId, List.of(
-                        new HierarchyItem(0L, ItemStatus.TRASHED, 3),
-                        new HierarchyItem(10L, ItemStatus.ACTIVE, 2),
-                        new HierarchyItem(parentId, ItemStatus.TRASHED, 1)))));
+                new HierarchyRelation(
+                        new HierarchyItem(parentId, 10L, ItemStatus.TRASHED, 0),
+                        List.of(
+                                new HierarchyItem(0L, 0L, ItemStatus.TRASHED, 2),
+                                new HierarchyItem(10L, 1L, ItemStatus.ACTIVE, 1))),
+                new HierarchyRelation(
+                        new HierarchyItem(childId, parentId, ItemStatus.TRASHED, 0),
+                        List.of(
+                                new HierarchyItem(0L, 0L, ItemStatus.TRASHED, 3),
+                                new HierarchyItem(10L, 1L, ItemStatus.ACTIVE, 2),
+                                new HierarchyItem(parentId, 10L, ItemStatus.TRASHED, 1)))));
 
         // when
         final RestorePlacementDecision result = sut.decidePlacements(restoreItemIds);
