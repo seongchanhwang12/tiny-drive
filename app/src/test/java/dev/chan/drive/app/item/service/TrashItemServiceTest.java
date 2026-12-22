@@ -6,10 +6,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.never;
@@ -22,6 +24,17 @@ class TrashItemServiceTest {
 
     @Mock
     ItemRepository itemRepository;
+
+    @Test
+    void 휴지통_유스케이스는_트랜잭션으로_실행된다() throws NoSuchMethodException {
+        // when
+        final boolean transactional = TrashItemService.class
+                .getMethod("trashAll", long.class, List.class)
+                .isAnnotationPresent(Transactional.class);
+
+        // then
+        assertThat(transactional).isTrue();
+    }
 
     @Test
     void 주어진_아이템을_모두_휴지통상태로_변경한다() {

@@ -3,6 +3,7 @@ package dev.chan.drive.app.item.service;
 import dev.chan.drive.app.item.repository.ItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -12,7 +13,8 @@ public class TrashItemService {
 
     private final ItemRepository itemRepository;
 
-    public void trashAll(long userId, List<Long> deleteItemIds) {
+    @Transactional
+    public void trashAll(final long userId, final List<Long> deleteItemIds) {
         if (deleteItemIds == null || deleteItemIds.isEmpty()) return;
         itemRepository.bulkTrash(deleteItemIds, userId);
     }
