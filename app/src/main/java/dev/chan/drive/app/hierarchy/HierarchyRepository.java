@@ -24,9 +24,9 @@ public class HierarchyRepository {
                                    STATUS
                             FROM item
                             WHERE ID IN (:itemIds)
-                        
+
                             UNION ALL
-                        
+
                             SELECT P.ID,
                                    P.PARENT_ID,
                                    P.STATUS
