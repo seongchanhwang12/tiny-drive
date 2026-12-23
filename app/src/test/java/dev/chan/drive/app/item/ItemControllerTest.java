@@ -8,6 +8,7 @@ import dev.chan.drive.app.item.repository.*;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -38,6 +39,7 @@ class ItemControllerTest {
   @MockitoBean CreateItemService createItemService;
   @MockitoBean ReadItemService readItemService;
   @MockitoBean RestoreItemService restoreItemService;
+  @MockitoBean TrashItemService trashItemService;
   private static final String VALID_BODY =
       """
       {"parentId": 10, "mimeType": "text/plain", "fileName": "test.txt", "fileSize": 1024}
@@ -188,5 +190,31 @@ class ItemControllerTest {
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(restoreItemService);
+  }
+
+  @Test
+  @WithMockLoginUser(id = 24L)
+  void 휴지통_이동_요청은_로그인한_사용자와_아이템_ID를_서비스에_전달하고_204를_반환한다() throws Exception {
+    mockMvc
+        .perform(patch("/api/v1/items/trash")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"itemIds\":[1,2]}"))
+        .andExpect(status().isNoContent());
+
+    then(trashItemService).should().trashAll(24L, java.util.List.of(1L, 2L));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"{}", "{\"itemIds\":[]}", "{\"itemIds\":null}"})
+  @WithMockLoginUser(id = 24L)
+  void 휴지통_이동_대상_ID_목록이_없으면_400을_반환하고_서비스를_호출하지_않는다(final String body)
+      throws Exception {
+    mockMvc
+        .perform(patch("/api/v1/items/trash")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(body))
+        .andExpect(status().isBadRequest());
+
+    then(trashItemService).shouldHaveNoInteractions();
   }
 }
