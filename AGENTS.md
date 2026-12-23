@@ -67,8 +67,10 @@ Execute sequentially. Any failure blocks further work or merge.
 ### 1. Domain Verification
 
 ```bash
-./gradlew test --tests "*Domain*"
+./gradlew test --tests "*DriveTest" --tests "*DriveItemTest" --tests "*ItemNameTest" --tests "*RestorePlacementPolicyTest" --tests "*PasswordPolicyTest" --tests "*UserTest"
 ```
+
+Domain tests currently use behavior- and type-based class names rather than a shared `Domain` suffix. Keep this filter aligned with the existing aggregate, value object, and domain policy test classes when adding or renaming domain tests.
 
 Validate:
 
