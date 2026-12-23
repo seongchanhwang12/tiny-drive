@@ -3,6 +3,7 @@ package dev.chan.drive.app.item.controller;
 import dev.chan.drive.app.item.service.CreateItemService;
 import dev.chan.drive.app.item.service.ReadItemService;
 import dev.chan.drive.app.item.service.RestoreItemService;
+import dev.chan.drive.app.item.service.TrashItemService;
 
 import static dev.chan.drive.app.item.service.CreateItemService.*;
 
@@ -29,6 +30,7 @@ public class ItemController {
   private final CreateItemService createItemService;
   private final ReadItemService readItemService;
   private final RestoreItemService restoreItemService;
+  private final TrashItemService trashItemService;
 
   @GetMapping("/items")
   public ResponseEntity<ListItemsResponse> list(
@@ -67,6 +69,14 @@ public class ItemController {
       @AuthenticationPrincipal final Principal principal,
       @RequestBody @Valid final RestoreItemsRequest request) {
     restoreItemService.restoreAll(principal.userId(), request.itemIds());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PatchMapping("/items/trash")
+  public ResponseEntity<Void> trash(
+      @AuthenticationPrincipal final Principal principal,
+      @RequestBody @Valid final TrashItemsRequest request) {
+    trashItemService.trashAll(principal.userId(), request.itemIds());
     return ResponseEntity.noContent().build();
   }
 }
