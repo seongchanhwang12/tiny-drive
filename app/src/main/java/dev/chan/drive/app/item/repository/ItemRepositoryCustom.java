@@ -11,8 +11,11 @@ public interface ItemRepositoryCustom {
 
     List<DriveItem> findVisibleChildren(final long parentId, final long ownerId);
 
-    void bulkTrash(List<Long> deleteItemIds, long userId);
+    long bulkTrash(List<Long> deleteItemIds, long userId);
 
-    void bulkUnTrash(List<Long> ids, long userId);
+    long bulkRestore(List<Long> ids, long userId);
 
+    long bulkRestoreRoot(List<Long> restoreItemIds, long rootId, long userId);
+
+    Long findRootId(long userId);
 }

@@ -70,7 +70,7 @@ class ItemRepositoryTest {
         itemRepository.saveAll(List.of(activeItem1, activeItem2));
 
         List<Long> ids = List.of(activeItem1.getId(), activeItem2.getId());
-        itemRepository.bulkUnTrash(ids, userId);
+        itemRepository.bulkRestore(ids, userId);
 
         em.flush();
         em.clear();

@@ -2,6 +2,7 @@ package dev.chan.drive.app.item.service;
 
 import dev.chan.drive.app.item.domain.RestorePlacementDecision;
 import dev.chan.drive.app.item.domain.RestorePlacementPolicy;
+import dev.chan.drive.app.hierarchy.HierarchyService;
 import dev.chan.drive.app.item.repository.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -33,15 +35,30 @@ class RestoreServiceTest {
     ItemRepository itemRepository;
 
     @Mock
+    HierarchyService hierarchyService;
+
+    @Mock
     RestorePlacementPolicy restorePlacementPolicy;
+
+    @Test
+    void 복원_유스케이스는_트랜잭션으로_실행된다() throws NoSuchMethodException {
+        // when
+        final boolean transactional = RestoreItemService.class
+                .getMethod("restoreAll", long.class, List.class)
+                .isAnnotationPresent(Transactional.class);
+
+        // then
+        assertThat(transactional).isTrue();
+    }
 
     @Test
     void 기존_부모로_분류된_항목을_복원한다() {
         // given
-        final List<Long> restoreItemIds = List.of(101L, 102L);
-        final RestorePlacementDecision result = new RestorePlacementDecision(
+        final var restoreItemIds = List.of(101L, 102L);
+        final var result = new RestorePlacementDecision(
                 List.of(101L, 102L), List.of(), List.of());
-        given(restorePlacementPolicy.decidePlacements(restoreItemIds)).willReturn(result);
+        given(hierarchyService.findAncestors(org.mockito.ArgumentMatchers.anySet())).willReturn(List.of());
+        given(restorePlacementPolicy.decidePlacements(List.of())).willReturn(result);
 
         // when
         final RestorePlacementDecision actual = sut.restoreAll(VALID_USER_ID, restoreItemIds);
@@ -57,9 +74,10 @@ class RestoreServiceTest {
     void 루트복원_기존부모복원_실패항목을_각각_처리한다() {
         // given
         final List<Long> restoreItemIds = List.of(100L, 101L, 102L);
-        final RestorePlacementDecision result = new RestorePlacementDecision(
+        final var result = new RestorePlacementDecision(
                 List.of(101L), List.of(100L), List.of(102L));
-        given(restorePlacementPolicy.decidePlacements(restoreItemIds)).willReturn(result);
+        given(hierarchyService.findAncestors(org.mockito.ArgumentMatchers.anySet())).willReturn(List.of());
+        given(restorePlacementPolicy.decidePlacements(List.of())).willReturn(result);
         given(itemRepository.findRootId(VALID_USER_ID)).willReturn(1L);
 
         // when

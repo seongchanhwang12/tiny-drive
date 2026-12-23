@@ -1,5 +1,7 @@
 package dev.chan.drive.app.item.service;
 
+import dev.chan.drive.app.hierarchy.HierarchyRelation;
+import dev.chan.drive.app.hierarchy.HierarchyService;
 import dev.chan.drive.app.item.domain.RestorePlacementDecision;
 import dev.chan.drive.app.item.domain.RestorePlacementPolicy;
 import dev.chan.drive.app.item.repository.ItemRepository;
@@ -7,13 +9,16 @@ import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class RestoreItemService {
 
+    private final HierarchyService hierarchyService;
     private final ItemRepository itemRepository;
     private final RestorePlacementPolicy restorePlacementPolicy;
 
@@ -25,15 +30,17 @@ public class RestoreItemService {
      * <p>
      * 2. 실패 조건
      * - 조상 디렉토리중 하나라도 삭제중일 때
+     * - 복원하려는 파일이 이미 복원된 상태일 때
      * <p>
      * 3. root에 복원하는 조건
-     * - 위 경우를 제외한 나머지 케이스
+     * - 부모가 복원 대상에 포함되어 있지 않지만 휴지통에 있을 때
      *
      */
+    @Transactional
     public RestorePlacementDecision restoreAll(final long userId, final List<Long> restoreItemIds) {
         if (!isValid(restoreItemIds)) throw new ApiException(CommonErrorCode.INVALID_PARAM);
-
-        final RestorePlacementDecision decision = restorePlacementPolicy.decidePlacements(restoreItemIds);
+        final List<HierarchyRelation> relations = hierarchyService.findAncestors(new HashSet<>(restoreItemIds));
+        final RestorePlacementDecision decision = restorePlacementPolicy.decidePlacements(relations);
 
         if (!decision.underRoot().isEmpty()) {
             final Long rootId = itemRepository.findRootId(userId);

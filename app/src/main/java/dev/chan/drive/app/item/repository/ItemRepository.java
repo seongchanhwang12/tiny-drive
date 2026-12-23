@@ -11,8 +11,5 @@ public interface ItemRepository extends JpaRepository<DriveItem, Long>, ItemRepo
     Optional<DriveItem> findByDriveIdAndParentIdIsNull(final Long driveId);
 
     Optional<DriveItem> findByIdAndOwnerId(final Long id, final Long ownerId);
-
-    void bulkTrash(List<Long> trashItemIds, long userId);
-
-    void bulkUnTrash(List<Long> unTrashItemIds, long userId);
+    
 }

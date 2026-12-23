@@ -2,6 +2,7 @@ package dev.chan.drive.app.item.controller;
 
 import dev.chan.drive.app.item.service.CreateItemService;
 import dev.chan.drive.app.item.service.ReadItemService;
+import dev.chan.drive.app.item.service.RestoreItemService;
 
 import static dev.chan.drive.app.item.service.CreateItemService.*;
 
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,6 +28,7 @@ public class ItemController {
 
   private final CreateItemService createItemService;
   private final ReadItemService readItemService;
+  private final RestoreItemService restoreItemService;
 
   @GetMapping("/items")
   public ResponseEntity<ListItemsResponse> list(
@@ -57,5 +60,13 @@ public class ItemController {
                     request.fileSize())));
 
     return ResponseEntity.ok().body(response);
+  }
+
+  @PatchMapping("/items/restore")
+  public ResponseEntity<Void> restore(
+      @AuthenticationPrincipal final Principal principal,
+      @RequestBody @Valid final RestoreItemsRequest request) {
+    restoreItemService.restoreAll(principal.userId(), request.itemIds());
+    return ResponseEntity.noContent().build();
   }
 }

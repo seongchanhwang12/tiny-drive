@@ -1,6 +1,7 @@
 package dev.chan.drive.app.item.controller;
 
 import dev.chan.drive.app.item.domain.DriveItem;
+import dev.chan.drive.app.item.domain.ItemStatus;
 
 import java.time.LocalDateTime;
 
@@ -9,7 +10,7 @@ public record ItemSummaryResponse(
         String name,
         String mimeType,
         long size,
-        String status,
+        boolean trashed,
         LocalDateTime createdAt,
         LocalDateTime updatedAt) {
 
@@ -19,7 +20,7 @@ public record ItemSummaryResponse(
                 item.getName().getValue(),
                 item.getMimeType(),
                 item.getSize(),
-                item.getStatus().name(),
+                item.getStatus() != ItemStatus.ACTIVE,
                 item.getCreatedAt(),
                 item.getLastModifiedAt());
     }
