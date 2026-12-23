@@ -25,6 +25,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.util.unit.DataSize;
+import java.util.UUID;
 
 @ExtendWith(MockitoExtension.class)
 class CreateItemServiceTest {
@@ -95,6 +96,7 @@ class CreateItemServiceTest {
         .containsExactly(MIME_TYPE, PARENT_ID, USER_ID, ItemName.of(FILE_NAME), FILE_SIZE);
 
     assertThat(savedItem.getValue().getFileKey()).isNotBlank();
+    assertThat(UUID.fromString(savedItem.getValue().getFileKey())).isNotNull();
     assertThat(storageKey.getValue()).isEqualTo(savedItem.getValue().getFileKey());
     assertThat(output.upload()).isEqualTo(upload);
   }

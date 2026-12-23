@@ -11,7 +11,6 @@ import org.springframework.util.MimeType;
 import org.springframework.util.MimeTypeUtils;
 
 import java.util.Set;
-import java.util.UUID;
 
 @Getter
 @Setter(AccessLevel.PRIVATE)
@@ -30,31 +29,41 @@ public class DriveItem extends BaseEntity {
 
     private Long driveId;
     private Long parentId;
+
     @Embedded
     private ItemName name;
+
+    @Enumerated(value = EnumType.STRING)
+    private ItemStatus status;
+
     private String mimeType;
 
     private long size;
     private long ownerId;
     private String fileKey;
 
-    @Enumerated(value = EnumType.STRING)
-    private ItemStatus status;
 
     @Builder
     private DriveItem(
-            final Long driveId, final Long parentId, final ItemName name, final String mimeType, final long size, final Long ownerId) {
+            final Long driveId,
+            final Long parentId,
+            final ItemName name,
+            final ItemStatus status,
+            final String mimeType,
+            final String fileKey,
+            final long size,
+            final Long ownerId) {
 
         this.driveId = Guard.notNull(driveId);
         this.parentId = parentId;
         this.name = Guard.notNull(name);
         this.mimeType = Guard.notNull(mimeType);
-        this.size = size;
+        this.status = status != null ? status : ItemStatus.ACTIVE;
+        this.fileKey = fileKey;
+        this.size = validate(size);
         this.ownerId = Guard.notNull(ownerId);
-        this.status = ItemStatus.ACTIVE;
 
-        validate(size);
-        this.fileKey = isFolder() ? null : UUID.randomUUID().toString();
+
     }
 
     public static DriveItem createRoot(final long driveId, final long userId) {
@@ -64,6 +73,7 @@ public class DriveItem extends BaseEntity {
                 .parentId(null)
                 .name(ItemName.of("My Drive"))
                 .mimeType(CustomMimeTypes.FOLDER)
+                .status(ItemStatus.ACTIVE)
                 .size(0L)
                 .build();
     }
@@ -80,15 +90,27 @@ public class DriveItem extends BaseEntity {
      * @throws ApiException 부모 항목이 폴더가 아닌 경우
      */
     public static DriveItem createUnder(
-            final DriveItem parent, final ItemName newItemName, final String mimeType, final long size, final Long ownerId) {
-        final String normalizedMimeType = normalize(mimeType);
+            final DriveItem parent,
+            final ItemName newItemName,
+            final String fileKey,
+            final String mimeType,
+            final long size,
+            final Long ownerId) {
 
         if (!parent.isFolder()) {
             throw new ApiException(CommonErrorCode.INVALID_STATE, "Parent item must be a folder.");
         }
 
-        return new DriveItem(
-                parent.getDriveId(), parent.getId(), newItemName, normalizedMimeType, size, ownerId);
+        return DriveItem.builder()
+                .driveId(parent.getDriveId())
+                .parentId(parent.getId())
+                .name(newItemName)
+                .fileKey(fileKey)
+                .mimeType(normalize(mimeType))
+                .size(size)
+                .ownerId(ownerId)
+                .build();
+
     }
 
     /**
@@ -111,7 +133,7 @@ public class DriveItem extends BaseEntity {
      * @param size 항목의 크기(바이트)
      * @throws ApiException MIME 타입 또는 크기가 유효하지 않은 경우
      */
-    private void validate(final long size) {
+    private long validate(final long size) {
         if (!ALLOWED_MIME_TYPES.contains(mimeType)) {
             throw new ApiException(
                     CommonErrorCode.INVALID_PARAM, "unsupported mimeType. mimeType = " + mimeType);
@@ -124,6 +146,7 @@ public class DriveItem extends BaseEntity {
         if (!isFolder() && size <= 0) {
             throw new ApiException(CommonErrorCode.INVALID_PARAM, "Size must be positive");
         }
+        return size;
     }
 
     public boolean isFolder() {

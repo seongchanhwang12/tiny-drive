@@ -14,6 +14,7 @@ import dev.chan.drive.error.CommonErrorCode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import java.util.UUID;
 
 class DriveItemTest {
 
@@ -41,7 +42,7 @@ class DriveItemTest {
 
     // When / Then
     assertThatThrownBy(
-            () -> DriveItem.createUnder(parent, FILE_NAME, FOLDER_MIME_TYPE, folderSize, OWNER_ID))
+            () -> DriveItem.createUnder(parent, FILE_NAME, null, FOLDER_MIME_TYPE, folderSize, OWNER_ID))
         .isInstanceOf(ApiException.class);
   }
 
@@ -53,7 +54,7 @@ class DriveItemTest {
 
     // When
     final DriveItem newItem =
-        DriveItem.createUnder(parent, FOLDER_NAME, FOLDER_MIME_TYPE, size, OWNER_ID);
+        DriveItem.createUnder(parent, FOLDER_NAME, null, FOLDER_MIME_TYPE, size, OWNER_ID);
 
     // Then
     assertThat(newItem.isFolder()).isTrue();
@@ -61,16 +62,17 @@ class DriveItemTest {
   }
 
   @Test
-  void 파일_생성시_fileKey를_생성한다() {
+  void 파일_생성시_주입된_UUID를_fileKey로_사용한다() {
     // Given
     final DriveItem parent = DriveItemFixture.rootFolder(1L, OWNER_ID);
+    final String fileKey = UUID.randomUUID().toString();
 
     // When
     final DriveItem newItem =
-        DriveItem.createUnder(parent, FILE_NAME, FILE_MIME_TYPE, FILE_SIZE, OWNER_ID);
+        DriveItem.createUnder(parent, FILE_NAME, fileKey, FILE_MIME_TYPE, FILE_SIZE, OWNER_ID);
 
     // Then
-    assertThat(newItem.getFileKey()).isNotBlank();
+    assertThat(newItem.getFileKey()).isEqualTo(fileKey);
   }
 
   @Test
@@ -81,7 +83,7 @@ class DriveItemTest {
 
     // When / Then
     assertThatThrownBy(
-            () -> DriveItem.createUnder(parent, FOLDER_NAME, FOLDER_MIME_TYPE, size, OWNER_ID))
+            () -> DriveItem.createUnder(parent, FOLDER_NAME, null, FOLDER_MIME_TYPE, size, OWNER_ID))
         .isInstanceOfSatisfying(
             ApiException.class,
             exception ->
@@ -96,7 +98,7 @@ class DriveItemTest {
 
     // When / Then
     assertThatThrownBy(
-            () -> DriveItem.createUnder(parent, FILE_NAME, FILE_MIME_TYPE, fileSize, OWNER_ID))
+            () -> DriveItem.createUnder(parent, FILE_NAME, UUID.randomUUID().toString(), FILE_MIME_TYPE, fileSize, OWNER_ID))
         .isInstanceOf(ApiException.class);
   }
 
@@ -108,7 +110,7 @@ class DriveItemTest {
 
     // When / Then
     assertThatThrownBy(
-            () -> DriveItem.createUnder(parent, FILE_NAME, unsupportedType, FILE_SIZE, OWNER_ID))
+            () -> DriveItem.createUnder(parent, FILE_NAME, UUID.randomUUID().toString(), unsupportedType, FILE_SIZE, OWNER_ID))
         .isInstanceOfSatisfying(
             ApiException.class,
             exception ->
