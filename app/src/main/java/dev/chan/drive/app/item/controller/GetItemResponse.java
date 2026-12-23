@@ -11,7 +11,7 @@ public record GetItemResponse(
         String mimeType,
         long size,
         Long parentId,
-        String status,
+        boolean trashed,
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
         OwnerResponse owner) {
@@ -23,7 +23,7 @@ public record GetItemResponse(
                 item.getMimeType(),
                 item.getSize(),
                 item.getParentId(),
-                item.getStatus().name(),
+                item.getStatus() != ItemStatus.ACTIVE,
                 item.getCreatedAt(),
                 item.getLastModifiedAt(),
                 new OwnerResponse(item.getOwnerId(), null));

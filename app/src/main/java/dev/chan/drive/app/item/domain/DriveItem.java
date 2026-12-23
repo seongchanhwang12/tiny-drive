@@ -15,6 +15,7 @@ import java.util.Set;
 @Getter
 @Setter(AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "item")
 @Entity
 public class DriveItem extends BaseEntity {
 

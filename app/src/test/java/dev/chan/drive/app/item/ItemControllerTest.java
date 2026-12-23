@@ -10,6 +10,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -36,6 +37,7 @@ class ItemControllerTest {
   @Autowired MockMvc mockMvc;
   @MockitoBean CreateItemService createItemService;
   @MockitoBean ReadItemService readItemService;
+  @MockitoBean RestoreItemService restoreItemService;
   private static final String VALID_BODY =
       """
       {"parentId": 10, "mimeType": "text/plain", "fileName": "test.txt", "fileSize": 1024}
@@ -157,5 +159,34 @@ class ItemControllerTest {
         .andExpect(jsonPath("$.name").value("memo.txt"))
         .andExpect(jsonPath("$.owner.userId").value(24))
         .andExpect(jsonPath("$.trashed").value(false));
+  }
+
+  @Test
+  @WithMockLoginUser(id = 24L)
+  void 휴지통_복원_요청은_로그인한_사용자와_아이템_ID를_서비스에_전달하고_204를_반환한다() throws Exception {
+    given(restoreItemService.restoreAll(eq(24L), anyList()))
+        .willReturn(new RestorePlacementDecision(java.util.List.of(1L), java.util.List.of(), java.util.List.of()));
+
+    mockMvc
+        .perform(
+            patch("/api/v1/items/restore")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"itemIds\":[1]}") )
+        .andExpect(status().isNoContent());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"{}", "{\"itemIds\":[]}", "{\"itemIds\":null}"})
+  @WithMockLoginUser(id = 24L)
+  void 복원_대상_ID_목록이_없으면_400을_반환하고_서비스를_호출하지_않는다(final String body)
+      throws Exception {
+    mockMvc
+        .perform(
+            patch("/api/v1/items/restore")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
+        .andExpect(status().isBadRequest());
+
+    verifyNoInteractions(restoreItemService);
   }
 }
