@@ -1,5 +1,6 @@
 package dev.chan.drive.app.item.service;
 
+import dev.chan.drive.app.item.domain.DriveItem;
 import dev.chan.drive.app.item.repository.ItemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,5 +18,11 @@ public class TrashItemService {
     public void trashAll(final long userId, final List<Long> deleteItemIds) {
         if (deleteItemIds == null || deleteItemIds.isEmpty()) return;
         itemRepository.bulkTrash(deleteItemIds, userId);
+    }
+
+    @Transactional
+    public void trash(Long userId, long itemId) {
+        DriveItem driveItem = itemRepository.findById(itemId).orElseThrow();
+        driveItem.moveToTrash();
     }
 }
