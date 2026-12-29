@@ -8,6 +8,7 @@ import dev.chan.drive.app.item.service.TrashItemService;
 import static dev.chan.drive.app.item.service.CreateItemService.*;
 
 import dev.chan.drive.app.auth.domain.Principal;
+import dev.chan.drive.app.user.service.RegisterUserUseCase;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -27,56 +28,67 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequiredArgsConstructor
 public class ItemController {
 
-  private final CreateItemService createItemService;
-  private final ReadItemService readItemService;
-  private final RestoreItemService restoreItemService;
-  private final TrashItemService trashItemService;
+    private final CreateItemService createItemService;
+    private final ReadItemService readItemService;
+    private final RestoreItemService restoreItemService;
+    private final TrashItemService trashItemService;
+    private final RegisterUserUseCase registerUserUseCase;
 
-  @GetMapping
-  public ResponseEntity<ListItemsResponse> list(
-      @AuthenticationPrincipal final Principal principal,
-      @RequestParam @Positive final long parentId) {
-    return ResponseEntity.ok(
-        ListItemsResponse.from(readItemService.list(principal.userId(), parentId)));
-  }
+    @GetMapping
+    public ResponseEntity<ListItemsResponse> list(
+            @AuthenticationPrincipal final Principal principal,
+            @RequestParam @Positive final long parentId) {
+        return ResponseEntity.ok(
+                ListItemsResponse.from(readItemService.list(principal.userId(), parentId)));
+    }
 
-  @GetMapping("/{itemId}")
-  public ResponseEntity<GetItemResponse> get(
-      @AuthenticationPrincipal final Principal principal, @PathVariable final long itemId) {
-    return ResponseEntity.ok(GetItemResponse.from(readItemService.get(principal.userId(), itemId)));
-  }
+    @GetMapping("/{itemId}")
+    public ResponseEntity<GetItemResponse> get(
+            @AuthenticationPrincipal final Principal principal, @PathVariable final long itemId) {
+        return ResponseEntity.ok(GetItemResponse.from(readItemService.get(principal.userId(), itemId)));
+    }
 
-  @PostMapping
-  public ResponseEntity<Object> create(
-      @AuthenticationPrincipal final Principal principal,
-      @RequestBody @Valid final CreateItemRequest request) {
+    @PostMapping
+    public ResponseEntity<Object> create(
+            @AuthenticationPrincipal final Principal principal,
+            @RequestBody @Valid final CreateItemRequest request) {
 
-    final CreateItemResponse response =
-        CreateItemResponse.from(
-            createItemService.create(
-                principal.userId(),
-                new Input(
-                    request.parentId(),
-                    request.fileName(),
-                    request.mimeType(),
-                    request.fileSize())));
+        final CreateItemResponse response =
+                CreateItemResponse.from(
+                        createItemService.create(
+                                principal.userId(),
+                                new Input(
+                                        request.parentId(),
+                                        request.fileName(),
+                                        request.mimeType(),
+                                        request.fileSize())));
 
-    return ResponseEntity.ok().body(response);
-  }
+        return ResponseEntity.ok().body(response);
+    }
 
-  @PatchMapping("/restorations")
-  public ResponseEntity<Void> restore(
-      @AuthenticationPrincipal final Principal principal,
-      @RequestBody @Valid final RestoreItemsRequest request) {
-    restoreItemService.restoreAll(principal.userId(), request.itemIds());
-    return ResponseEntity.noContent().build();
-  }
+    @PostMapping("/restorations")
+    public ResponseEntity<Object> restoreAll(
+            @AuthenticationPrincipal final Principal principal,
+            @RequestBody @Valid final RestoreItemsRequest request) {
 
-  @PatchMapping("/trashing")
-  public ResponseEntity<Void> trash(
-      @AuthenticationPrincipal final Principal principal,
-      @RequestBody @Valid final TrashItemsRequest request) {
-    trashItemService.trashAll(principal.userId(), request.itemIds());
-    return ResponseEntity.noContent().build();
-  }
+        return ResponseEntity.ok().body(restoreItemService.restoreAll(principal.userId(), request.itemIds()));
+    }
+
+    @PostMapping("/trashing")
+    public ResponseEntity<Void> trashAll(
+            @AuthenticationPrincipal final Principal principal,
+            @RequestBody @Valid final TrashItemsRequest request) {
+        trashItemService.trashAll(principal.userId(), request.itemIds());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{itemId}")
+    public ResponseEntity<?> trash(@AuthenticationPrincipal final Principal principal,
+                                   @PathVariable final long itemId) {
+        
+        trashItemService.trash(principal.userId(), itemId);
+        return ResponseEntity.noContent().build();
+    }
+
+
 }

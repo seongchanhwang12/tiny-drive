@@ -21,8 +21,8 @@ public class TrashItemService {
     }
 
     @Transactional
-    public void trash(Long userId, long itemId) {
-        DriveItem driveItem = itemRepository.findById(itemId).orElseThrow();
+    public void trash(final Long userId, final long itemId) {
+        final DriveItem driveItem = itemRepository.findById(itemId).orElseThrow();
         driveItem.moveToTrash();
     }
 }
