@@ -165,9 +165,7 @@ public class DriveItem extends BaseEntity {
             throw new ApiException(CommonErrorCode.FORBIDDEN, "can not trash root");
         }
 
-        if (status == ItemStatus.PURGING) {
-            throw new ApiException(CommonErrorCode.INVALID_STATE, "can not trash purging item");
-        }
+        ensureNotPurging();
 
         if (status == ItemStatus.TRASHED) {
             return;
@@ -177,5 +175,23 @@ public class DriveItem extends BaseEntity {
 
     }
 
+    private void ensureNotPurging() {
+        if (status == ItemStatus.PURGING) {
+            throw new ApiException(
+                    CommonErrorCode.INVALID_STATE,
+                    "Item is being purged."
+            );
+        }
+    }
 
+    public void restore() {
+        ensureNotPurging();
+        
+        if (status == ItemStatus.ACTIVE) {
+            return;
+        }
+        this.status = ItemStatus.ACTIVE;
+
+
+    }
 }

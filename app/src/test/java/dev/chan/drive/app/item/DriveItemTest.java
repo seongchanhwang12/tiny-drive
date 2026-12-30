@@ -180,4 +180,46 @@ class DriveItemTest {
         // then
         assertThat(file.getStatus()).isEqualTo(ItemStatus.TRASHED);
     }
+
+    @Test
+    void 휴지통에_있는_파일을_복원할_수_있다() {
+        // given
+        DriveItem file = DriveItem.builder()
+                .driveId(99L)
+                .parentId(0L)
+                .size(100L)
+                .name(ItemName.of("file.txt"))
+                .mimeType("text/plain")
+                .status(ItemStatus.TRASHED)
+                .ownerId(10L)
+                .build();
+
+        // when
+        file.restore();
+
+        // then
+        assertThat(file.getStatus()).isEqualTo(ItemStatus.ACTIVE);
+    }
+
+    @Test
+    void 삭제중인_파일은_복원할_수_없다() {
+        // given
+        DriveItem file = DriveItem.builder()
+                .driveId(99L)
+                .parentId(0L)
+                .size(100L)
+                .name(ItemName.of("file.txt"))
+                .mimeType("text/plain")
+                .status(ItemStatus.PURGING)
+                .ownerId(10L)
+                .build();
+
+
+        // when && then
+        assertThatThrownBy(file::moveToTrash)
+                .isInstanceOfSatisfying(ApiException.class, ex ->
+                        assertThat(ex.getErrorCode())
+                                .isEqualTo(CommonErrorCode.INVALID_STATE));
+
+    }
 }
