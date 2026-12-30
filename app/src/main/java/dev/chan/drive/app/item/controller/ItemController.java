@@ -1,5 +1,6 @@
 package dev.chan.drive.app.item.controller;
 
+import dev.chan.drive.app.item.domain.DriveItem;
 import dev.chan.drive.app.item.service.CreateItemService;
 import dev.chan.drive.app.item.service.ReadItemService;
 import dev.chan.drive.app.item.service.RestoreItemService;
@@ -82,13 +83,19 @@ public class ItemController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/{itemId}")
+    @PostMapping("/{itemId}/trashing")
     public ResponseEntity<?> trash(@AuthenticationPrincipal final Principal principal,
                                    @PathVariable final long itemId) {
-        
+
         trashItemService.trash(principal.userId(), itemId);
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/{itemId}/restorations")
+    public ResponseEntity<?> restore(@AuthenticationPrincipal final Principal principal,
+                                     @PathVariable final long itemId) {
 
+
+        return ResponseEntity.ok().body(restoreItemService.restore(principal.userId(), itemId));
+    }
 }
