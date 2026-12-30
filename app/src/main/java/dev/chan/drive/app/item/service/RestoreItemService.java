@@ -2,9 +2,7 @@ package dev.chan.drive.app.item.service;
 
 import dev.chan.drive.app.hierarchy.HierarchyRelation;
 import dev.chan.drive.app.hierarchy.HierarchyService;
-import dev.chan.drive.app.item.domain.DriveItem;
-import dev.chan.drive.app.item.domain.RestorePlacementDecision;
-import dev.chan.drive.app.item.domain.RestorePlacementPolicy;
+import dev.chan.drive.app.item.domain.*;
 import dev.chan.drive.app.item.repository.ItemRepository;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
@@ -22,6 +20,11 @@ public class RestoreItemService {
     private final HierarchyService hierarchyService;
     private final ItemRepository itemRepository;
     private final RestorePlacementPolicy restorePlacementPolicy;
+
+
+    public static record Output(Long parentId, Long itemId, ItemStatus itemStatus, ItemName itemName) {
+
+    }
 
     /**
      * 휴지통 항목을 복원한다.
@@ -56,12 +59,12 @@ public class RestoreItemService {
     }
 
     @Transactional
-    public DriveItem restore(final Long userId, final Long itemId) {
-        DriveItem driveItem = itemRepository.findById(itemId)
+    public Output restore(final Long userId, final Long itemId) {
+        final DriveItem driveItem = itemRepository.findById(itemId)
                 .orElseThrow(() -> new ApiException(CommonErrorCode.NOT_FOUND, "file not found"));
 
         driveItem.restore();
-        return driveItem;
+        return new Output(driveItem.getParentId(), driveItem.getId(), driveItem.getStatus(), driveItem.getName());
     }
 
     private boolean isValid(final List<Long> itemIds) {

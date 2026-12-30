@@ -186,12 +186,12 @@ public class DriveItem extends BaseEntity {
 
     public void restore() {
         ensureNotPurging();
-        
+
         if (status == ItemStatus.ACTIVE) {
             return;
         }
-        this.status = ItemStatus.ACTIVE;
 
+        this.status = ItemStatus.ACTIVE;
 
     }
 }

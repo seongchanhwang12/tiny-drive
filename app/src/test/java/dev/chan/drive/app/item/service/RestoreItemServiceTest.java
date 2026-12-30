@@ -46,11 +46,12 @@ class RestoreItemServiceTest {
         // given
         long userId = 99L;
         long itemId = 1L;
+        ItemName itemName = ItemName.of("test.txt");
 
         DriveItem file = DriveItem.builder()
                 .driveId(99L)
                 .size(10L)
-                .name(ItemName.of("test.txt"))
+                .name(itemName)
                 .mimeType("text/plain")
                 .status(ItemStatus.TRASHED)
                 .parentId(0L)
@@ -63,12 +64,13 @@ class RestoreItemServiceTest {
 
 
         // when
-        DriveItem restoredItem = sut.restore(userId, itemId);
+        RestoreItemService.Output output = sut.restore(userId, itemId);
 
         // then
-        assertThat(restoredItem.getStatus()).isEqualTo(ItemStatus.ACTIVE);
-        assertThat(restoredItem.getOwnerId()).isEqualTo(userId);
-        
+        assertThat(output.itemStatus()).isEqualTo(ItemStatus.ACTIVE);
+        assertThat(output.itemName()).isEqualTo(itemName);
+
+
     }
 
 }
