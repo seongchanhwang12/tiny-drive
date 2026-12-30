@@ -2,6 +2,7 @@ package dev.chan.drive.app.item.service;
 
 import dev.chan.drive.app.hierarchy.HierarchyRelation;
 import dev.chan.drive.app.hierarchy.HierarchyService;
+import dev.chan.drive.app.item.domain.DriveItem;
 import dev.chan.drive.app.item.domain.RestorePlacementDecision;
 import dev.chan.drive.app.item.domain.RestorePlacementPolicy;
 import dev.chan.drive.app.item.repository.ItemRepository;
@@ -54,6 +55,14 @@ public class RestoreItemService {
         return decision;
     }
 
+    @Transactional
+    public DriveItem restore(final Long userId, final Long itemId) {
+        DriveItem driveItem = itemRepository.findById(itemId)
+                .orElseThrow(() -> new ApiException(CommonErrorCode.NOT_FOUND, "file not found"));
+
+        driveItem.restore();
+        return driveItem;
+    }
 
     private boolean isValid(final List<Long> itemIds) {
         return !(itemIds == null || itemIds.isEmpty());
