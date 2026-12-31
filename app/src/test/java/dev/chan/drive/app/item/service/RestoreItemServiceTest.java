@@ -42,7 +42,7 @@ class RestoreItemServiceTest {
     }
 
     @Test
-    void 파일이_존재하면_복원한다() {
+    void 휴지통에_선택한_파일이_존재하면_복원한다() {
         // given
         long userId = 99L;
         long itemId = 1L;

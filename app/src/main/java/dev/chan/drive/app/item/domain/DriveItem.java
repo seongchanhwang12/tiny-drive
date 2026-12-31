@@ -192,6 +192,5 @@ public class DriveItem extends BaseEntity {
         }
 
         this.status = ItemStatus.ACTIVE;
-
     }
 }

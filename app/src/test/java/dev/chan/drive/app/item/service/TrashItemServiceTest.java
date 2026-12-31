@@ -1,6 +1,8 @@
 package dev.chan.drive.app.item.service;
 
 import dev.chan.drive.app.item.repository.ItemRepository;
+import dev.chan.drive.error.ApiException;
+import dev.chan.drive.error.CommonErrorCode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -9,10 +11,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.never;
 
@@ -60,5 +63,16 @@ class TrashItemServiceTest {
         then(itemRepository).should(never()).bulkTrash(anyList(), anyLong());
     }
 
+    @Test
+    void 파일이_없으면_예외를_던진다() {
+        // given
+        given(itemRepository.findById(1L)).willReturn(Optional.empty());
+
+        // when && then
+        assertThatThrownBy(() -> sut.trash(99L, 1L))
+                .isInstanceOfSatisfying(ApiException.class, exception ->
+                        assertThat(exception.getErrorCode()).isEqualTo(CommonErrorCode.NOT_FOUND));
+
+    }
 
 }
