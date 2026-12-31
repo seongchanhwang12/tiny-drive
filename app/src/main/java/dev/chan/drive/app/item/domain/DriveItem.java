@@ -4,12 +4,14 @@ import dev.chan.drive.app.common.BaseEntity;
 import dev.chan.drive.app.common.Guard;
 import dev.chan.drive.error.ApiException;
 import dev.chan.drive.error.CommonErrorCode;
+import dev.chan.drive.error.CustomErrorCode;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.util.InvalidMimeTypeException;
 import org.springframework.util.MimeType;
 import org.springframework.util.MimeTypeUtils;
 
+import java.time.Instant;
 import java.util.Set;
 
 @Getter
@@ -156,5 +158,39 @@ public class DriveItem extends BaseEntity {
 
     public boolean isRoot() {
         return isFolder() && parentId == null;
+    }
+
+    public void moveToTrash() {
+        if (this.isRoot()) {
+            throw new ApiException(CommonErrorCode.FORBIDDEN, "can not trash root");
+        }
+
+        ensureNotPurging();
+
+        if (status == ItemStatus.TRASHED) {
+            return;
+        }
+
+        this.status = ItemStatus.TRASHED;
+
+    }
+
+    private void ensureNotPurging() {
+        if (status == ItemStatus.PURGING) {
+            throw new ApiException(
+                    CommonErrorCode.INVALID_STATE,
+                    "Item is being purged."
+            );
+        }
+    }
+
+    public void restore() {
+        ensureNotPurging();
+
+        if (status == ItemStatus.ACTIVE) {
+            return;
+        }
+
+        this.status = ItemStatus.ACTIVE;
     }
 }
